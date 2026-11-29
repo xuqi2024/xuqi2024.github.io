@@ -35,6 +35,10 @@ description: 从 omnigent-ai/omnigent（11.6k⭐）出发，拆解一个"元 Har
 
 本文拆的就是第三条路的主角：[omnigent-ai/omnigent](https://github.com/omnigent-ai/omnigent)（11,585⭐，Apache-2.0，Python，2026-11-29 仍活跃）。
 
+> ⚠️ **与本系列前文的边界**：2026-07-04 我写过一篇《【Omnigent】Harness 6 件套后的横向对比》，讲的是**能力矩阵 + OS 级沙箱 + 凭据代理**——即"**怎么把 22 个 Harness 装进同一把枪**"。本文**刻意不重复那篇**，只聚焦一个点：**策略引擎在运行时到底怎么判定**。前一篇回答"能不能统一管"，这一篇回答"**统一管起来之后，一次 DENY 到底是怎么发生的、ASK 到底冻结了什么、策略服务挂了会怎样**"。
+>
+> 想要"能力矩阵 / bwrap+seccomp 沙箱 / Egress Proxy 凭据隔离"那部分，请直接看 [2026-07-04 那篇](https://xuqi2024.github.io/2026/07/04/2026-07-04-omnigent-harness-meta-harness-22-agents-unified-orchestration-deep-dive/)。
+
 ---
 
 ## 一、项目定位：它到底在解决什么问题
@@ -153,6 +157,8 @@ graph TB
 ```
 
 ### 2.2 关键设计决策一：能力矩阵取代 if/else
+
+> 本节的"能力矩阵是什么"在 [2026-07-04 那篇](https://xuqi2024.github.io/2026/07/04/2026-07-04-omnigent-harness-meta-harness-22-agents-unified-orchestration-deep-dive/) 已经讲过（六轴 × 22 个 Harness 的完整表格）。**这里只讲它对策略引擎的意义**——为什么"这个 Harness 支不支持 ASK 审批"必须是**可查询的数据**，而不是散落在 20 个文件里的 if。
 
 Omnigent 最初也犯过这个错。它的 `harness_capabilities.py` 文档字符串写得很直白：
 
@@ -1028,6 +1034,8 @@ Omnigent 的策略有**三个层级**，对应三种不同的人：
 
 **关键差异在"元"这个字。** AGT 假定你用 Python 写 Agent，它给你熔断器、Saga 交接、Kill Switch。Omnigent 假定你**根本不用自己写 Agent**——你用厂商的 CLI，它只负责在中间插一道治理层。
 
+> **与 2026-07-04 那篇的分工**：那篇已经把 Omnigent 的**沙箱层**（bwrap + seccomp 双层 OS 级隔离）和**凭据层**（L7 Egress Proxy + Swap-on-Access）拆得很细，还对比了 AGT 的治理路线。本文的对照只聚焦**策略执行语义**——因为"能不能统一管"在沙箱和凭据层解决之后，剩下的真问题变成了"**判定本身对不对**"。
+
 **这决定了扩展成本完全不同**：加一个新厂商 Harness，Omnigent 要写一个 `harnesses/xxx_native/` 子包 + 一条能力声明；AGT 加一种 Agent 类型，要改核心抽象。
 
 ### 4.2 与 MCP 生态的关系
@@ -1166,6 +1174,12 @@ Omnigent 这个项目最值得学的，不是它的功能，而是它的**抽象
 > **策略是纯函数，副作用由引擎管；ASK 是未决事务，只有 ALLOW 才提交。**
 
 这两条合起来，就解释了为什么 Omnigent 的策略能跨 20 个厂商 Harness 工作——因为策略根本不需要知道自己在给谁干活。
+
+### 本系列的下一步
+
+- **已覆盖的 Omnigent 角度**：能力矩阵 + 沙箱 + 凭据代理（[2026-07-04](https://xuqi2024.github.io/2026/07/04/2026-07-04-omnigent-harness-meta-harness-22-agents-unified-orchestration-deep-dive/)）；策略引擎运行时语义 + 标签污点传播 + 阶段感知 fail-closed（本文）
+- **还没挖的 Omnigent 角度**：① `PromptPolicy` 的 LLM 分类器怎么写才能不被 prompt injection 绕过；② 审批代理（`policy_proxy.py`）在 5 种 Elicitation 模式下如何做到"人类回复后上下文无损恢复"；③ `HarnessContribution` 插件协议与 spec-kitty / Aeon 的 Multi-CLI Adapter 对比
+- **如果下周的选题要换项目**，我会优先看**还没被这个系列碰过的国产 Harness**（Coze / 扣子 / Dify / FastGPT / 阿里云百炼 / 百度 AppBuilder）——目前的 574 篇里，这块几乎还是空白。
 
 ---
 
