@@ -196,10 +196,27 @@ npx @google/design.md spec --rules
 
 ```typescript
 // 来自 packages/cli/src/linter/parser/handler.ts:43-63
-const tree = unified()
-  .use(remarkParse)
-  .use(remarkFrontmatter, ['yaml'])
-  .parse(content);
+visit(ast, (node) => {
+  if (node.type === 'yaml') {
+    const yamlNode = node as Yaml;
+    blocks.push({
+      yaml: yamlNode.value,
+      block: 'frontmatter',
+      startLine: node.position?.start.line ?? 1
+    });
+  }
+
+  if (node.type === 'code') {
+    const codeNode = node as Code;
+    if (codeNode.lang === 'yaml' || codeNode.lang === 'yml') {
+      blocks.push({
+        yaml: codeNode.value,
+        block: blockIndex,
+        startLine: node.position?.start.line ?? 1
+      });
+      blockIndex++;
+    }
+  }
 ```
 
 一次 parse 出来的 AST 里，front matter 是 `node.type === 'yaml'` 的节点，markdown 里交织的 ```yaml 代码块是 `node.type === 'code' && (lang === 'yaml' || lang === 'yml')` 的节点。
@@ -229,10 +246,19 @@ front matter 放全局 token，正文里每个 `##` section 可以再放自己�
 
 ```typescript
 // 来自 packages/cli/src/linter/parser/handler.ts:92-104
-const documentSections = sections.map(({ startIdx, endIdx }) => ({
-  heading: ...,
-  content: contentLines.slice(startIdx, endIdx).join('\n'),
-}));
+for (let i = 0; i < headingsWithLines.length; i++) {
+  const current = headingsWithLines[i];
+  if (!current) continue;
+
+  const next = headingsWithLines[i + 1];
+  const startIdx = current.line - 1;
+  const endIdx = next ? next.line - 1 : contentLines.length;
+
+  documentSections.push({
+    heading: current.text,
+    content: contentLines.slice(startIdx, endIdx).join('\n')
+  });
+}
 ```
 
 用行号切片，而不是用 AST 的 children 数组。理由不难猜——散文段落里的 token 引用（`{colors.paper}`）和锚点匹配都需要原始行号上下文，AST 会丢掉这些。
@@ -306,19 +332,50 @@ colors:
 `colors.primary-light`（扁平）和 `colors.primary.light`（分组）**扁平化后是同一个路径**。design.md 用一个专门的守卫函数处理：
 
 ```typescript
-// 来自 packages/cli/src/linter/model/handler.ts
-// buildCollisionGuard —— 归一化后冲突即报错
+// 来自 packages/cli/src/linter/model/handler.ts:288-313
+function buildCollisionGuard(
+  category: string,
+  findings: Finding[],
+): (name: string) => boolean {
+  const seenKeys = new Set<string>();
+  const seenNormalized = new Map<string, string>();
+  return (name: string): boolean => {
+    const normalized = name.replace(/\./g, '-');
+    if (seenKeys.has(name)) {
+      findings.push({
+        severity: 'error',
+        path: `${category}.${name}`,
+        message: `Duplicate token path '${category}.${name}' detected.`,
+      });
+      return true;
+    }
+    if (seenNormalized.has(normalized)) {
+      findings.push({
+        severity: 'error',
+        path: `${category}.${name}`,
+        message: `Grouped ${category} token flattens to '${normalized}', which is already defined.`,
+      });
+      return true;
+    }
+    seenKeys.add(name);
+    seenNormalized.set(normalized, name);
+    return false;
+  };
 ```
 
-错误信息长这样：
+错误信息长这样（`${category}` 会被替换成实际类别）：
 
 ```text
 Grouped colors token flattens to 'brand-primary', which is already defined.
 ```
 
+注意注释里写明的调用方式：
+
+> so callers can skip it with a simple `if (isCollision(name)) return;`
+
 **先出现的赢，后出现的被丢弃**——这是一个顺序依赖的行为，源码里没有明确文档化。
 
-还有一个盲区：**motion 没有冲突守卫**。只有 colors / typography / rounded / spacing 这些有 guard。
+还有一个盲区：**motion 没有冲突守卫**。守卫函数只在 colors / typography / rounded / spacing 四类上调用（`model/handler.ts:63`、`:90`、`:102`、`:134`），motion 不在其中。
 
 ### 颜色解析器：8 类函数族
 
@@ -373,14 +430,16 @@ export const DEFAULT_RULE_DESCRIPTORS: RuleDescriptor[] = [
 11 条规则，顺序固定。规则可以用两种形态存在——裸函数 `LintRule` 或带元信息的 `RuleDescriptor`：
 
 ```typescript
-// 来自 packages/cli/src/linter/linter/rules/types.ts
-interface RuleDescriptor {
+// 来自 packages/cli/src/linter/linter/rules/types.ts:30-35
+export interface RuleDescriptor {
   name: string;
-  severity: 'error' | 'warning' | 'info';
+  severity: Severity;
   description: string;
   run: (state: DesignSystemState) => RuleFinding[];
 }
 ```
+
+`Severity` 类型本身定义在 `packages/cli/src/linter/spec.ts`，取值为 `'error' | 'warning' | 'info'` 三档。
 
 严重度三档：**`error` / `warning` / `info`**。
 
@@ -405,8 +464,8 @@ interface RuleDescriptor {
 ### CLI exit code 只看 error
 
 ```typescript
-// 来自 packages/cli/src/linter/commands/lint.ts:56
-// Exit code 1 if errors are found, 0 otherwise.
+// 来自 packages/cli/src/commands/lint.ts:50-53
+process.exitCode = report.summary.errors > 0 ? 1 : 0;
 ```
 
 warning 不会让 CI 失败。这是有意的：CI 里跑 `design.md lint` 卡住整个构建，对一个还在演进中的 alpha 格式来说是灾难性的。
