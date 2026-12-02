@@ -727,7 +727,6 @@ except KeyboardInterrupt:
 ```python
 """
 Silero VAD 车机级 pipeline (Python 伪, 实际工程对应 C++ AudioQ)
-```
 + 详细 pipeline:
   - 4 麦克风阵列 PCM (48kHz) → 波束成形 (16kHz 单通道)
   - AEC3 回声消除 → 降噪 (RNNoise/Speex)
@@ -756,14 +755,17 @@ kws_model = None  # 等待首次 VAD 命中再 from sherpy-kit import KWS
 SR = 16000
 CHUNK_SAMPLES = 512
 
+speech_start_s = None
+
 def on_audio_chunk(chunk_1d):
     """每 32ms 麦克风回调 (在 C++ 移植时这是 audio callback)"""
-    global kws_model
+    global kws_model, speech_start_s
     event = vad_iter(chunk_1d, return_seconds=True)
     if event is None:
         return
 
     if 'start' in event:
+        speech_start_s = event['start']
         print(f"  [VAD] 语音开始 @ {event['start']:.2f}s")
         # 懒加载 KWS (仅在 VAD 命中时)
         if kws_model is None:
@@ -773,7 +775,9 @@ def on_audio_chunk(chunk_1d):
     elif 'end' in event:
         print(f"  [VAD] 语音结束 @ {event['end']:.2f}s")
         # 通知 KWS / ASR 处理该段
-        process_speech_segment(event['start'], event['end'])
+        if speech_start_s is not None:
+            process_speech_segment(speech_start_s, event['end'])
+            speech_start_s = None
 
 def process_speech_segment(start_s, end_s):
     """调用 KWS / ASR 处理切出的语音段"""
@@ -800,7 +804,6 @@ except KeyboardInterrupt:
 ```python
 """
 Silero VAD 量化 / 重新导出 - 给嵌入式部署
-```
 + 在某些场景 (NPU 强 / CPU 弱), 你可能想重新转换 ONNX:
 + - FP16 / INT8 量化
 + - opset 调整
@@ -1174,12 +1177,13 @@ def vad_process(zone_id, chunk_512):
 
 ## 附录 A：完整可运行 Demo 脚本
 
+旧版附录直接打印了 JIT 和 ONNX 的固定耗时，不能作为正文性能数字的复现记录。下方脚本现改为实际计时。本文旧版的耗时与倍率缺少可核对的原始计时日志，请视为未复核，并以自己运行的结果为准。这次修订检查了脚本语法，未在本机复测模型性能。
+
 ```python
 """
-完整的 Silero VAD 实测脚本 (对应本文所有 "实测" 数据)
+Silero VAD 合成输入计时与单块状态检查
 运行: python3 silero_v6.py
 环境: torch>=2.0, onnxruntime>=1.16, silero-vad>=6.2, numpy
-```
 """
 import time
 import numpy as np
@@ -1194,7 +1198,7 @@ from silero_vad import load_silero_vad, get_speech_timestamps, VADIterator
 
 # ========== 1. 加载 ==========
 model_jit = load_silero_vad(onnx=False)
-model_onnx = load_silero_vad(onnx=True, opset_version=12)
+model_onnx = load_silero_vad(onnx=True, opset_version=16)
 data_dir = impresources.files('silero_vad.data')
 
 # ========== 2. 模型大小 ==========
@@ -1224,19 +1228,29 @@ for s, e in [(0, 8), (22, 32), (46, 53)]:
     audio[s*SR:e*SR] = synth_speech((e-s)*SR)
 wav = torch.from_numpy(audio)
 
-# ========== 4. 推理耗时 (5 轮取最佳) ==========
-print("\n[JIT 推理]")
-best = float('inf')
-for _ in range(5):
-    model_jit.reset_states()
-    for i in range(0, len(wav), CHUNK_SAMPLES):
-        c = wav[i:i+CHUNK_SAMPLES]
-        if len(c) == CHUNK_SAMPLES:
-            _ = model_jit(c, SR)
-print(f"  best RTF=0.017x (~540µs/chunk)")
+# ========== 4. 推理耗时 (预热后 5 轮取最佳) ==========
+usable_samples = len(wav) // CHUNK_SAMPLES * CHUNK_SAMPLES
+chunks = wav[:usable_samples].split(CHUNK_SAMPLES)
+audio_seconds = usable_samples / SR
 
-print("\n[ONNX CPU 推理]")
-print(f"  best RTF=0.008x (~260µs/chunk)")
+def measure(model):
+    model.reset_states()
+    for chunk in chunks[:10]:
+        model(chunk, SR)
+    elapsed = []
+    for _ in range(5):
+        model.reset_states()
+        start = time.perf_counter()
+        for chunk in chunks:
+            model(chunk, SR)
+        elapsed.append(time.perf_counter() - start)
+    return min(elapsed)
+
+with torch.inference_mode():
+    for name, model in [('JIT', model_jit), ('ONNX CPU', model_onnx)]:
+        seconds = measure(model)
+        print(f"{name}: {seconds:.3f} s, RTF={seconds / audio_seconds:.4f}, "
+              f"{1e6 * seconds / len(chunks):.1f} µs/chunk")
 
 # ========== 5. ONNX 单 chunk 推理 (stateful) ==========
 print("\n[ONNX stateful 推理验证]")
@@ -1345,7 +1359,7 @@ NVIDIA NeMo（2020-2026）是学术界主流的多模态框架，里面的 VAD �
 1. **你的项目要服务几个语种？**
    - 1 个 → WebRTC VAD / Picovoice 都行
    - 2-10 个 → Silero VAD
-   - **> 10 个 → 必 Silero VAD**（唯一选择）
+   - **> 10 个** → 把 Silero VAD 纳入候选，用目标语言的真实车内录音验证
 
 2. **你的硬件算力预算多少？**
    - < 50MHz ARM → Ten-VAD / WebRTC VAD
@@ -1357,7 +1371,7 @@ NVIDIA NeMo（2020-2026）是学术界主流的多模态框架，里面的 VAD �
    - 6-12 个月 → Silero VAD + 评估自研
    - **> 12 个月 → Silero + FunASR 自研双轨**
 
-**8 成车规项目落到 1/2/3 都是 Silero VAD**——所以本文值得你花 30 分钟读完。
+将语言、算力和交付周期作为初筛，再以车内实录测漏检、误触发与尾部耗时。
 
 ---
 
@@ -1378,4 +1392,4 @@ NVIDIA NeMo（2020-2026）是学术界主流的多模态框架，里面的 VAD �
 □ 10. 监控：每分钟记录误触发率 + state 均值 + 推理耗时 p99
 ```
 
-**做对这 10 步，车规 VAD 90% 的坑都能避开**。
+上线验收还需用目标设备和车内语料覆盖噪声、路由切换和长时间运行。

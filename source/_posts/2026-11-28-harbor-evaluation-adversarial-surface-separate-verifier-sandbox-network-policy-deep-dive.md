@@ -1482,7 +1482,8 @@ Harbor 评测 Harness 核心机制复刻
   请求 agent='claude-code' option='skills' → ✅ 允许  ok
   请求 agent='terminus-2' option='skills' → ❌ 拒绝  agent 'terminus-2' does not support 'skills' (capabilities declaration says False)
   请求 agent='aider' option='resume' → ❌ 拒绝  agent 'aider' does not support 'resume' (capabilities declaration says False)
-  请求 agent='codex' option='mcp_servers' → ✅ 允许  ok```
+  请求 agent='codex' option='mcp_servers' → ✅ 允许  ok
+```
 
 ### 复刻时踩到的三个坑
 
