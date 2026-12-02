@@ -968,9 +968,18 @@ for resp in svc.streaming_response_generator(chunks, scfg):
 ✅ 官方 nvidia-riva-client 零改动连上自建 Riva 兼容服务
 ```
 
-> **关于这份输出的可复现性**：只有最后一行 `耗时` 会抖动（实测在 **0.006 ~ 0.009 s** 之间，
-> 因为它测的是 gRPC 往返的墙钟时间）。**其余每一行——模型名、参数字典、transcript、
-> confidence、`audio_processed`、`is_final` / `stability` 的取值、响应条数——在多次运行中完全稳定**，
+> **关于这份输出的可复现性**：有两处会抖动，其余每一行完全稳定。
+>
+> 1. **最后一行 `耗时`**——实测在 **0.006 ~ 0.009 s** 之间，因为它测的是 gRPC 往返的墙钟时间。
+> 2. **`params={...}` 的字典键顺序**——Python 3.7+ 的 dict 保持插入序，
+>    但 protobuf 反射生成字段的顺序不保证稳定，实测同一份代码会出现
+>    `{'language_code':…, 'sample_rate_hertz':…, 'encoding':…}` 和
+>    `{'encoding':…, 'language_code':…, 'sample_rate_hertz':…}` 两种排列。
+>    **键值对本身完全相同**（`language_code=en-US` / `sample_rate_hertz=16000` / `encoding=LINEAR_PCM`），
+>    只是打印顺序不同。
+>
+> **其余每一行——模型名、transcript、confidence、`audio_processed`、
+> `is_final` / `stability` 的取值、响应条数——在多次运行中完全稳定**，
 > 因为它们是确定性的协议行为，不是计时结果。
 
 **这就是结论**：
@@ -1401,6 +1410,36 @@ python examples/asr/export/transducer/infer_transducer_onnx.py ...
 > （Recognize 在前）。**两个名字只差词序**，
 > 写代码时极易凭直觉写错——而 protobuf 会直接报
 > `module 'riva_asr_pb2' has no attribute 'StreamingRecognizeResult'`。
+
+## 附录 C：复现本文全部实验
+
+```bash
+# 1) 拉 proto
+mkdir -p riva/proto && cd riva/proto
+for f in riva_asr riva_tts riva_common riva_audio; do
+  gh api repos/nvidia-riva/common/contents/riva/proto/$f.proto --jq .content | base64 -d > $f.proto
+done
+
+# 2) 编译
+python3 -m grpc_tools.protoc -I. --python_out=out --grpc_python_out=out --pyi_out=out \
+  riva/proto/riva_common.proto riva/proto/riva_audio.proto \
+  riva/proto/riva_asr.proto riva/proto/riva_tts.proto
+
+# 3) 装官方客户端
+pip3 install nvidia-riva-client
+
+# 4) 起服务 + 跑测试
+python3 riva_compat_server.py --port 50151 &
+python3 riva_client.py --port 50151 --mode normal
+python3 riva_client.py --port 50151 --mode force_eou
+python3 protocol_test.py 50151
+python3 official_client_test.py 50151
+```
+
+> **注意**：本机 50051 端口被别的服务占用了，所以示例用 50151。
+> Riva 官方默认端口是 50051（见官方 deploy-local 文档）。
+
+---
 
 ## 附录 D：从"能跑通"到"能上生产"，这 300 行还差什么
 
@@ -1985,32 +2024,3 @@ for mod,label in ((a,'riva_asr'),(t,'riva_tts')):
 > **三件事都做完了，才谈得上"Riva 兼容"。**
 
 ---
-
-
-## 附录 C：复现本文全部实验
-
-```bash
-# 1) 拉 proto
-mkdir -p riva/proto && cd riva/proto
-for f in riva_asr riva_tts riva_common riva_audio; do
-  gh api repos/nvidia-riva/common/contents/riva/proto/$f.proto --jq .content | base64 -d > $f.proto
-done
-
-# 2) 编译
-python3 -m grpc_tools.protoc -I. --python_out=out --grpc_python_out=out --pyi_out=out \
-  riva/proto/riva_common.proto riva/proto/riva_audio.proto \
-  riva/proto/riva_asr.proto riva/proto/riva_tts.proto
-
-# 3) 装官方客户端
-pip3 install nvidia-riva-client
-
-# 4) 起服务 + 跑测试
-python3 riva_compat_server.py --port 50151 &
-python3 riva_client.py --port 50151 --mode normal
-python3 riva_client.py --port 50151 --mode force_eou
-python3 protocol_test.py 50151
-python3 official_client_test.py 50151
-```
-
-> **注意**：本机 50051 端口被别的服务占用了，所以示例用 50151。
-> Riva 官方默认端口是 50051（见官方 deploy-local 文档）。
