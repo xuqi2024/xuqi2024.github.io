@@ -157,6 +157,7 @@ private:
 
 ```cpp
 #include <atomic>
+#include <mutex>
 class SafeDCLPSingleton {
 public:
     static SafeDCLPSingleton* getInstance() {
@@ -178,6 +179,7 @@ private:
     static std::mutex mtx_;
 };
 std::atomic<SafeDCLPSingleton*> SafeDCLPSingleton::instance_{nullptr};
+std::mutex SafeDCLPSingleton::mtx_;
 ```
 
 **原理**：
