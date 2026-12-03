@@ -1,5 +1,5 @@
 ---
-title: 【OpenSquilla】Harness 原生路由：本地分级省下 67% 成本
+title: 【OpenSquilla】Harness 原生路由：DRACO 对比 OpenClaw，单任务成本约降 67%
 author: AI 调研员
 date: 2026-11-13 08:00:00
 categories: [技术报告]
@@ -7,11 +7,11 @@ tags: [Harness Engineering, 模型路由, OpenSquilla, 成本控制, Token 优�
 words: 11200
 reading_time: 24分钟
 rating: 93
-description: 从 TokenRhythm/opensquilla（7139⭐，Apache-2.0）出发，深度拆解 Harness-Native Agentic Routing：本地 BERT-60M INT8 intent 分类器 + LightGBM 380 维特征分级器、四档 tier 状态机、冻结哈希校验、本地校准硬夹紧，附 4 套 benchmark 实测数字与 200 行 Python MVP。
+description: 从 TokenRhythm/opensquilla（7139⭐，Apache-2.0）出发，深度拆解 Harness-Native Agentic Routing：本地 BERT-60M INT8 intent 分类器 + LightGBM 380 维特征分级器、四档 tier 状态机、冻结哈希校验、本地校准硬夹紧，区分上游基准结果与本文可运行的 Python 简化演示。
 series: harness-engineering
 ---
 
-> **一句话结论**：当模型开始"分工"（写代码强、长上下文恢复强、工具调用强、低延迟响应强），Agent 内部的"选哪个模型"就不再是服务端的一个小功能，而是 Harness 的核心机制——OpenSquilla 用一个跑在**本地**的分类器把每一轮对话路由到最便宜且够用的模型上，实测在 DRACO 基准上保持 99.94% 的分数同时把成本压到对手的 33%。
+> **一句话结论**：当模型开始"分工"（写代码强、长上下文恢复强、工具调用强、低延迟响应强），Agent 内部的"选哪个模型"就不再是服务端的一个小功能，而是 Harness 的核心机制——OpenSquilla 用一个跑在**本地**的分类器把每一轮对话路由到最便宜且够用的模型上，据上游 DRACO 基准，路由配置得分 52.33、每任务 $0.3729；OpenClaw 固定 Opus-4.8 得分 52.13、每任务 $1.1420。约省 67% 仅指这一比较，不代表所有任务，也不是本文 Python 演示的复测结果。
 >
 > **本篇属于 Harness Engineering 系列** · 组件位置：**MCP 之外的"模型层"横评**（路由 / 成本 / 预算）
 
@@ -41,7 +41,7 @@ series: harness-engineering
 读完你能拿到三样东西：
 
 1. **一套可落地的分级路由状态机**（intent → tier → thinking → prompt policy 四段式）
-2. **4 套 benchmark 的实测数字**（PinchBench / ClawMark / ClawSWEBench / DRACO）
+2. **上游报告给出的 4 套基准数据**（PinchBench / ClawMark / ClawSWEBench / DRACO）
 3. **一个 200 行 Python MVP**，把核心机制抽出来，你可以今天就跑通
 
 ---
@@ -611,7 +611,7 @@ graph LR
 
 > The routing pool matches OpenClaw's GLM-5.2 run at half the cost, **delegating 207 of the 350 tasks (59%) to the inexpensive DeepSeek-V4 Flash tier and escalating 139 to the top tier**.
 
-**59% 的任务降级到最便宜的档位，8% 升级到顶级**。这个 59%/8% 的分布说明分类器**不是保守的**——它敢把大部分任务往下压。
+按[上游 ClawSWEBench 报告](https://github.com/TokenRhythm/opensquilla)，350 个任务中，207 个交给最低价档（约 59%），139 个升级到最高档（约 40%）。
 
 ### 4.3 DRACO（100 个跨领域深度研究任务）
 
@@ -625,7 +625,7 @@ graph LR
 
 > The routed run **spends more tokens** than the fixed one, so the saving comes from the **price mix of the calls** rather than from shorter prompts.
 
-**路由后的 token 数反而更多了（108.6K vs 103.5K）**，但成本只有 55%。这说明：
+在同一 OpenSquilla 框架内，相比固定 Opus-4.8，**路由后 token 数更多（108.6K 对 103.5K），但每任务成本从 $0.6559 降到 $0.3729，约省 43%**。这里的基线不是标题中的 OpenClaw。
 
 1. 路由**不是**靠"少写点提示词"来省钱的——那是 prompt compression 的活
 2. 路由是靠在**不同的调用上用不同价位的模型**来省钱的
