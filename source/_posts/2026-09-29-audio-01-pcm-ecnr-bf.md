@@ -438,7 +438,7 @@ $$d[n] = s[n] + (h * x)[n] + v[n]$$
 
 ### 3.2 LMS 算法——自适应滤波的鼻祖
 
-**LMS（Least Mean Squares，最小均方）** 是 1960 年 Widrow 和 Hoff 提出的自适应滤波算法——**52 年历史，今天还在用**。
+**LMS（Least Mean Squares，最小均方）** 是 1960 年 Widrow 和 Hoff 提出的自适应滤波算法，至今仍用于自适应滤波。
 
 **自适应滤波器**结构：$N$ 阶 FIR（Finite Impulse Response，有限脉冲响应）滤波器 $\mathbf{w}[n] = [w_0, w_1, \ldots, w_{N-1}]^T$，用参考信号 $x[n]$ 估计回声 $\hat{y}[n] = \mathbf{w}^T[n] \mathbf{x}[n]$，误差 $e[n] = d[n] - \hat{y}[n]$，梯度下降更新：
 
@@ -456,10 +456,11 @@ def lms(x, d, N=64, mu=0.01):
     d: 麦克风采集（含回声 + 目标 + 噪声）
     N: 滤波器阶数（车规典型 256-1024 taps）
     mu: 步长（越大收敛越快但越不稳）
+    """
     w = np.zeros(N)
     y_hat = np.zeros_like(d)
-    e = np.zeros_like(d)
-    for n in range(N, len(d)):
+    e = d.copy()
+    for n in range(N - 1, len(d)):
         x_vec = x[n-N+1:n+1][::-1]    # N 个最新参考样本
         y_hat[n] = np.dot(w, x_vec)    # 估计回声
         e[n] = d[n] - y_hat[n]         # 误差 = 真实 - 估计
@@ -486,10 +487,21 @@ d = s + echo + v
 
 y_hat, e, w = lms(x, d, N=256, mu=0.005)
 print(f"LMS 收敛后权重能量: {np.linalg.norm(w):.3f}")
-print(f"前 0.5 秒误差能量（未收敛）: {np.sum(e[:8000]**2):.3f}")
-print(f"后 0.5 秒误差能量（已收敛）: {np.sum(e[-8000:]**2):.3f}")
-# 收敛后误差能量应比未收敛低 1-2 个数量级
+print(f"前 0.5 秒误差能量: {np.sum(e[:8000]**2):.3f}")
+print(f"后 0.5 秒误差能量: {np.sum(e[-8000:]**2):.3f}")
+# 残差包含近端信号与噪声，不能仅用总能量推断回声衰减。
 ```
+
+上述随机种子与合成输入下的实测输出如下。
+
+```text
+LMS 收敛后权重能量: 0.424
+前 0.5 秒误差能量: 1095.723
+后 0.5 秒误差能量: 861.278
+```
+
+这里的远端信号是单频正弦。即使误差降低，也只能说明模型抑制了该频率上的回声；要辨识整条宽带回声路径，需要足够丰富的参考信号。
+
 
 **LMS 的问题**：
 - **收敛速度慢**——大的 $e[n]$ 不一定对应大的梯度（梯度跟 $e[n] \cdot x[n]$ 都有关）
@@ -509,8 +521,8 @@ def nlms(x, d, N=256, mu=0.5, eps=1e-6):
     """
     w = np.zeros(N)
     y_hat = np.zeros_like(d)
-    e = np.zeros_like(d)
-    for n in range(N, len(d)):
+    e = d.copy()
+    for n in range(N - 1, len(d)):
         x_vec = x[n-N+1:n+1][::-1]
         y_hat[n] = np.dot(w, x_vec)
         e[n] = d[n] - y_hat[n]

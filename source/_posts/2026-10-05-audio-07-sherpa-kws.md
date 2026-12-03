@@ -13,7 +13,7 @@ tags:
 - ONNX
 - 端侧推理
 series: audio-tech-deep-dive
-description: 端侧 KWS 唤醒到底怎么落地？用 k2-fsa 官方 WenetSpeech-3.3M 模型，INT8 量化到 4.8MB，单线程流式推理 80ms。
+description: 端侧 KWS 唤醒到底怎么落地？用 k2-fsa 官方 WenetSpeech-3.3M 模型，INT8 量化到 4.8MB，用官方 WAV 验证流式唤醒。
 ---
 
 > **这一章你能 get 什么**：车机"你好小 X"唤醒背后的 ONNX + ZipFormer + KWS 完整链路。从 ONNX 是什么、ZipFormer Transducer 架构、WenetSpeech 怎么训练，到 **sherpa-onnx Python/C++ API 端到端代码**，再到 **INT8 量化实测（4.8MB）**、车规车机落地决策表。30 天连载的第 07 篇，目标读者是想做车机/智能音箱/IoT 端侧语音唤醒的工程师。
@@ -245,10 +245,10 @@ import os
 def size(p): return os.path.getsize(p) / 1024 / 1024
 
 MODEL_DIR = '/tmp/kws-model/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile'
-print(f'encoder.int8: {size(f"{MODEL_DIR}/encoder.int8.onnx"):.2f} MB')   # 3.81 MB
+print(f'encoder.int8: {size(f"{MODEL_DIR}/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx"):.2f} MB')   # 3.81 MB
 print(f'encoder.fp32: {size(f"{MODEL_DIR}/encoder.fp32.onnx"):.2f} MB')   # 10.98 MB  (2.9x)
 print(f'decoder.fp32: {size(f"{MODEL_DIR}/decoder.fp32.onnx"):.2f} MB')   # 0.64 MB
-print(f'joiner.int8:  {size(f"{MODEL_DIR}/joiner.int8.onnx"):.2f} MB')    # 0.06 MB
+print(f'joiner.int8:  {size(f"{MODEL_DIR}/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx"):.2f} MB')    # 0.06 MB
 print(f'KWS 三件套总计: {size(...) + ...:.2f} MB')  # 4.51 MB
 ```
 
@@ -356,50 +356,20 @@ L 20
 
 ### 5.3 怎么把"你好米雅"自动转成关键词？
 
-**绝对不能手写**——手写一定会拼错（拼音声调搞错、音节拆错了等）。**必须用工具自动生成**：
+这个中文模型使用带声调的声母、韵母作为词元。先解压下一节的 mobile 模型包，把终端切换至含 tokens.txt 的目录，再执行下列命令。每一行末尾的 @ 标签是命中后返回给应用的原词。多音字还需要按录音中的实际读音复核。[官方关键词格式与转换说明](https://k2-fsa.github.io/sherpa/onnx/kws/index.html)
 
-```python
-# 方法 1: 用 sherpa-onnx 提供的 text2token 工具
-python3 -m sherpa_onnx.text2token \
-    --tokens=tokens.txt \
-    --text="你好米雅"
-# 输出: n ǐ h ǎo m ǐ y ǎ
-# 然后手动加 @你好米雅
-
-# 方法 2: 用 jieba + pypinyin 自己拼
-from pypinyin import lazy_pinyin, Style
-
-def text_to_keywords(text, tokens_path='tokens.txt'):
-    # 1. 读 tokens.txt,构建 token -> id 字典
-    token2id = {}
-    with open(tokens_path) as f:
-        for line in f:
-            parts = line.strip().split()
-            if len(parts) == 2:
-                token2id[parts[0]] = int(parts[1])
-
-    # 2. 拆音节
-    pinyin_list = lazy_pinyin(text, style=Style.TONE3, neutral_tone_with_five=True)
-    # '你好' → ['ni3', 'hao3']
-    # 注意:这里用 STYLE.TONE3 / TONE 等不同输出,要看模型训练用哪种
-
-    # 3. 拼成 tokens
-    parts = []
-    for py in pinyin_list:
-        # 拆 "ni3" → ['n', 'i', '3']
-        tone_vowel = ...
-        # 查 token2id,跳过不存在的
-        ...
-
-    return ' '.join(parts) + f' @{text}'
-
-# 输出: 'n ǐ h ǎo m ǐ y ǎ @你好米雅'
+```bash
+python3 -m pip install sherpa-onnx==2.0.3 pypinyin sentencepiece click
+printf '%s\n' '你好米雅 @你好米雅' > keywords_raw_demo.txt
+sherpa-onnx-cli text2token --tokens tokens.txt --tokens-type ppinyin keywords_raw_demo.txt keywords_demo.txt
+cat keywords_demo.txt
 ```
 
-**⚠️ 重要陷阱**：
-1. **声调必须用 1-5 数字标注**（nǐ 的 ǐ → `ǐ` 带 `ǐ`,不能写 `i3`）
-3. **多音字必须按语义选**——"你好"的"好"是 `h ǎo` 不是 `h ào`
-3. **儿化音必须合并**——"这儿"是 `zh è` + `r` 不是 `zh er`
+使用模型包词表得到的文件内容如下。要测试这个自定义词，把它传给 KeywordSpotter 的 keywords_file 参数，再播放或说出相应的短语。仅生成词表不能证明检出率。
+
+```text
+n ǐ h ǎo m ǐ y ǎ @你好米雅
+```
 
 ---
 
@@ -422,112 +392,101 @@ ls -lh sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/
 # test_wavs/  (7 个测试 wav + test_keywords.txt)
 ```
 
-### 6.2 Python 流式 API 跑通
+### 6.2 先用 WAV 复现，再换麦克风
+
+将代码保存为 kws_demo.py。默认读取发布包中的七个 WAV，并使用随测试音频提供的关键词表。每个文件创建独立的流，PCM16 转成归一化 float32，末尾补半秒静音供流式解码器处理最后一段。在同一环境里安装 NumPy 与 sherpa-onnx 后，运行下面的命令。麦克风模式另需 sounddevice 和可用输入设备。
+
+```bash
+python3 kws_demo.py sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile
+```
 
 ```python
-#!/usr/bin/env python3
-"""从麦克风实时检测唤醒词 - 真实可跑代码"""
-import sherpa_onnx
-import sounddevice as sd
+import argparse
+from pathlib import Path
+import wave
+
 import numpy as np
-import sys
+import sherpa_onnx
 
-MODEL_DIR = '/tmp/kws-model/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile'
 
-# === 1. 加载模型(INT8 量化版,车规部署就这个版本) ===
-print('[INFO] 加载模型...')
-spotter = sherpa_onnx.KeywordSpotter(
-    tokens=f'{MODEL_DIR}/tokens.txt',
-    encoder=f'{MODEL_DIR}/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx',
-    decoder=f'{MODEL_DIR}/decoder-epoch-12-avg-2-chunk-16-left-64.onnx',
-    joiner=f'{MODEL_DIR}/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx',
-    keywords_file=f'{MODEL_DIR}/keywords.txt',
-    num_threads=2,                # 用 2 个 CPU 线程(车机 4 核建议 2)
-    keywords_threshold=0.25,      # 触发阈值,越大越难触发(误报越少)
-    keywords_score=1.0,           # token 评分加成,>1 让关键词更容易存活
-    sample_rate=16000,             # 16kHz 采样率
-    feature_dim=80,               # fbank 特征维度
-    provider='cpu',               # cpu / cuda / coreml
-)
-print('[INFO] 模型加载完成')
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("model_dir", type=Path)
+    parser.add_argument("--mic", action="store_true")
+    args = parser.parse_args()
+    root = args.model_dir
+    inputs = root / "test_wavs"
+    keywords = root / "keywords.txt" if args.mic else inputs / "test_keywords.txt"
+    suffix = "epoch-12-avg-2-chunk-16-left-64"
+    spotter = sherpa_onnx.KeywordSpotter(
+        tokens=str(root / "tokens.txt"),
+        encoder=str(root / f"encoder-{suffix}.int8.onnx"),
+        decoder=str(root / f"decoder-{suffix}.onnx"),
+        joiner=str(root / f"joiner-{suffix}.int8.onnx"),
+        keywords_file=str(keywords), num_threads=1, provider="cpu",
+    )
 
-# === 2. 打开麦克风 ===
-stream = spotter.create_stream()
-keywords_detected = []
+    def feed(stream, samples, hits):
+        stream.accept_waveform(16000, samples)
+        while spotter.is_ready(stream):
+            spotter.decode_stream(stream)
+            word = spotter.get_result(stream)
+            if word:
+                hits.append(word)
+                spotter.reset_stream(stream)
 
-def audio_callback(indata, frames, time, status):
-    """麦克风回调:每 100ms 调用一次"""
-    if status:
-        print(f'  [WARN] {status}', file=sys.stderr)
-    # 16kHz 单声道 int16 - sounddevice 默认是 float32,需要转换
-    pcm_int16 = (indata[:, 0] * 32767).astype(np.int16)
-    stream.accept_waveform(16000, pcm_int16)
+    if args.mic:
+        import sounddevice as sd
+        stream = spotter.create_stream()
+        with sd.InputStream(samplerate=16000, channels=1, dtype="float32") as mic:
+            try:
+                while True:
+                    block, overflow = mic.read(1600)
+                    if overflow:
+                        stream = spotter.create_stream()
+                    hits = []
+                    feed(stream, block[:, 0].copy(), hits)
+                    for word in hits:
+                        print(word, flush=True)
+            except KeyboardInterrupt:
+                return
+    else:
+        files = sorted(inputs.glob("*.wav"))
+        assert files, "模型包缺少 test_wavs/*.wav"
+        for path in files:
+            stream = spotter.create_stream()
+            hits = []
+            with wave.open(str(path), "rb") as wav:
+                assert (wav.getframerate(), wav.getnchannels(), wav.getsampwidth()) == (16000, 1, 2)
+                while raw := wav.readframes(1600):
+                    feed(stream, np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768, hits)
+            feed(stream, np.zeros(8000, dtype=np.float32), hits)
+            print(path.name, "、".join(hits) if hits else "无命中")
 
-# sd.InputStream: 16kHz 单声道
-print('[INFO] 启动监听 (Ctrl+C 退出)\n')
-try:
-    with sd.InputStream(samplerate=16000, channels=1, dtype='float32', blocksize=512):
-        print('🎤 监听中... 等我说下面任何关键词:')
-        for key in ['你好军哥', '蛋哥蛋哥', '小爱同学', '小米小米', '你好问问', '小艺小艺', '你好西西', '林美丽']:
-            print(f'    - {key}')
-        print()
-        while True:
-            if spotter.is_ready(stream):
-                spotter.decode_stream(stream)
-                result = spotter.get_result(stream)
-                if result:
-                    print(f'✅ 检测到关键词: "{result}"')
-                    keywords_detected.append(result)
-                    spotter.reset(stream)  # 重置,准备下一次检测
-except KeyboardInterrupt:
-    print(f'\n[INFO] 退出. 共检测到 {len(keywords_detected)} 次关键词')
+
+if __name__ == "__main__":
+    main()
 ```
 
-### 6.3 真实运行效果（我本机实测）
+### 6.3 本次 WAV 回放的实际输出
 
-```
-[INFO] 加载模型...
-[INFO] 模型加载完成
-[INFO] 启动监听 (Ctrl+C 退出)
-
-🎤 监听中... 等我说下面任何关键词:
-    - 你好军哥
-    - 蛋哥蛋哥
-    - 小爱同学
-    ...
+```text
+0.wav 无命中
+1.wav 无命中
+2.wav 无命中
+3.wav 文森特卡索、法国
+4.wav 蒋友伯、女儿
+5.wav 周望军、落实
+6.wav 朱丽楠、见面会
 ```
 
-**实测指标**（本机 x86 + sherpa-onnx 1.12.35）：
-
-| 指标 | 实测值 | 备注 |
-|------|--------|------|
-| **模型加载耗时** | 354 ms | 一次性,从硬盘读 ONNX + ONNX Runtime 初始化 |
-| **单段推理耗时（5s 音频）** | 80-170 ms | 含 fbank 提取 + encoder + decoder + joiner |
-| **音频块大小** | 1600 样本 = 100 ms | 流式每次喂 100ms |
-| **单线程 CPU 占用** | ~30% (1 核) | INT8 量化后;FP32 会到 ~80% |
-| **峰值 RAM** | ~50 MB | 含 ONNX Runtime + fbank 缓冲 |
-| **Flash 占用** | **4.51 MB** | 三个 ONNX 文件之和 |
-| **模型参数量** | 3.3M | 仅 encoder 占 95% |
+这七行是使用 test_keywords.txt 和默认解码阈值的一次回放。前三个文件没有命中该词表，后四个各返回两个词。它们没有覆盖足够的正负样本，不能据此估算车内误触发率。加上 --mic 可以切换到根目录 keywords.txt 对应的麦克风路径。本次只实跑了文件回放。车机上的实时延迟、CPU 占用、峰值内存和识别质量均未测。
 
 ### 6.4 跑不通的常见原因（**踩坑实录**）
 
-**坑 1：用了 fp32 路径忘了量化**
+**坑 1：模型文件名与下载包不匹配**
 
-```bash
-# 错误:用 fp32 跑(慢、大)
-spotter = sherpa_onnx.KeywordSpotter(
-    encoder='encoder.onnx',         # ← fp32 版 12MB
-    joiner='joiner.onnx',            # ← fp32 版 248KB
-)
-# 加载耗时 1.2s,首帧 250ms
-
-# 正确:用 int8 跑(快、小)
-spotter = sherpa_onnx.KeywordSpotter(
-    encoder='encoder.int8.onnx',    # ← int8 版 3.9MB
-    joiner='joiner.int8.onnx',       # ← int8 版 64KB
-)
-# 加载耗时 354ms,首帧 80ms
-```
+同一目录下可以同时存在浮点与量化 encoder。检查实际文件名，显式传入一组配套的 encoder、decoder 与 joiner。加载失败时先对照第 6.1 节的清单；加载成功只说明接口可用，量化后的检出率与延迟仍要在目标设备上测量。
 
 **坑 2：关键词拼写错误（无声）**
 
@@ -541,14 +500,14 @@ n ǐ h ǎo j ūn g ē @你好军哥
 # ↑ "ǐ" "ǎ" "ū" 是 tokens.txt 里的实际字符
 ```
 
-**坑 3：keywords.txt 没有 BOM**
+**坑 3：关键词文件开头多出 BOM**
 
 ```bash
 # 错误:windows 编辑器保存带了 UTF-8 BOM
 # keywords.txt 前 3 字节是 EF BB BF,sherpa-onnx 解析会乱
 
 # 解决:用 iconv 转一下
-iconv -f utf-8 -t utf-8 keywords.txt.bak > keywords.txt
+python3 -c 'from pathlib import Path; print(Path("keywords.txt.bak").read_text(encoding="utf-8-sig"), end="")' > keywords.txt
 ```
 
 ---
@@ -570,11 +529,11 @@ int main(int argc, char *argv[]) {
     memset(&config, 0, sizeof(config));
 
     config.model_config.transducer.encoder =
-        "sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/encoder.int8.onnx";
+        "sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx";
     config.model_config.transducer.decoder =
-        "sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/decoder.onnx";
+        "sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/decoder-epoch-12-avg-2-chunk-16-left-64.onnx";
     config.model_config.transducer.joiner =
-        "sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/joiner.int8.onnx";
+        "sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx";
     config.model_config.tokens =
         "sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/tokens.txt";
     config.keywords_file =
@@ -675,9 +634,9 @@ scp build/bin/sherpa-onnx-keyword-spotter root@rk3588:/opt/kws/
 ssh root@rk3588
 cd /opt/kws
 ./sherpa-onnx-keyword-spotter \
-    --encoder=.../encoder.int8.onnx \
-    --decoder=.../decoder.onnx \
-    --joiner=.../joiner.int8.onnx \
+    --encoder=.../encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx \
+    --decoder=.../decoder-epoch-12-avg-2-chunk-16-left-64.onnx \
+    --joiner=.../joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx \
     --tokens=.../tokens.txt \
     --keywords-file=.../keywords.txt
 # 完全不联网,4.8MB 模型,30-50MB 内存

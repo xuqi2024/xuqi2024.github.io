@@ -15,6 +15,8 @@ description: Silero VAD v6.2.3 端侧 VAD 标杆深度解析：架构/7 种模�
 
 # Silero VAD 深度实战：从 1.2 MB 模型到 0.5 ms 流式推理
 
+> **复测说明**　第四节和附录 A 已按同一次实际运行更新。其他章节保留的旧版跨模型数字缺少可复核的环境和原始日志，不能作为当前设备的性能或选型依据。
+
 ## 一、引子：为什么把 Silero VAD 单拎一篇
 
 前面 [Day 01 PCM/ECNR/BF 原理篇](https://xuqi2024.github.io/2026/09/29/2026-09-29-audio-01-pcm-ecnr-bf/) 我们把车载语音的声学前端链路完整地过了一遍；Day 07 又把 sherpa-onnx + ZipFormer WenetSpeech 端侧 KWS 跑通了。**VAD 是 KWS 的上游**——没有 VAD 提前切分"是不是在说话"，后面的关键词唤醒 / ASR / 翻译全在做无用功。但 VAD 在车规场景的工程化落地有 4 个硬骨头：
@@ -208,103 +210,18 @@ for n in m.graph.node:
 
 **这就是为什么 ONNX 模型比 JIT 大 2 倍**（2.27 MB vs 1.2 MB）——JIT 是 TorchScript 编译过的优化版，ONNX 必须保留完整的动态控制流。
 
-## 四、3 种推理后端实测对比（JIT / ONNX FP32 / OpenVINO)
+## 四、用相同输入测 JIT 和 ONNX CPU
 
-这是本文最干货的部分——**不要只看 README "30+ms < 1ms"，要根据你的硬件实测**。
+运行附录 A 会生成 60 秒合成波形。每块包含 512 个 16 kHz 采样点，即 32 毫秒音频。两个后端读同一组数据，分别预热后测五遍，每遍从清空的模型状态开始。下面列出本次运行中各后端最快一遍的结果。平均块耗时适合比较吞吐量，实时播放还需要另外测量截止时间和尾延迟。
 
-### 4.1 测试环境与方法
+| 后端 | 60 秒音频耗时 | RTF | 每块平均耗时 |
+| --- | ---: | ---: | ---: |
+| JIT | 0.178 s | 0.0030 | 95.1 µs |
+| ONNX CPU | 0.175 s | 0.0029 | 93.1 µs |
 
-```python
-# 2026-10-05 真实测试 - 完整脚本在文末
-import time, numpy as np, torch
-import onnxruntime as ort
-import importlib_resources as impresources
+直接使用 ONNX Runtime 时，16 kHz 接口每次接收 512 个新采样，包装器还会把前一块末尾的 64 个点拼在前面。第一次用零初始化上下文和循环状态，随后每次推理只调用一次 session，同时取回概率与下一块的状态。分成两次运行会重复计算。遗漏输入上下文，即使张量形状能被接受，结果也可能与官方包装器不同。
 
-from silero_vad import load_silero_vad
-
-# 加载
-model_jit = load_silero_vad(onnx=False)             # JIT
-data_dir = impresources.files('silero_vad.data')
-sess_fp32 = ort.InferenceSession(
-    str(data_dir.joinpath('silero_vad.onnx')),
-    providers=['CPUExecutionProvider'])
-sess_half = ort.InferenceSession(
-    str(data_dir.joinpath('silero_vad_half.onnx')),
-    providers=['CPUExecutionProvider'])
-
-# 合成 32ms 测试信号 (类元音)
-SR = 16000
-t = np.arange(512) / SR
-modulated = (np.maximum(0, np.sin(2*np.pi*5*t)) * 
-             0.3 * np.sin(2*np.pi*200*t)).astype(np.float32)
-chunk_t = torch.from_numpy(modulated)
-chunk_2d = modulated.reshape(1, -1)
-state_zero = np.zeros((2, 1, 128), dtype=np.float32)
-```
-
-### 4.2 推理耗时实测（500 次循环取均值）
-
-| Backend | 模型文件 | 耗时 (ms/chunk) | RTF | 加速比 (vs JIT) | 备注 |
-|---|---|---|---|---|---|
-| TorchScript JIT | silero_vad.jit (2219 KB) | **0.649** | 0.0203 | 1.00x | torch.set_num_threads(1) |
-| ONNX FP32 op15 | silero_vad.onnx (2273 KB) | **0.171** | 0.0053 | **3.79x** | 内置 STFT |
-| ONNX "half" | silero_vad_half.onnx (1250 KB) | 0.309 | 0.0097 | 2.10x | 实际是 FP32 |
-
-**反直觉的发现 #1：ONNX half 反而比 FP32 慢！**
-
-按常理 FP16 应该更快，但实测 `silero_vad_half.onnx` 比 `silero_vad.onnx` 慢 1.8x。原因：`half.onnx` 文件名误导，它内部其实是 **FP32 计算**，只是把 STFT 烧进图，**减少了 Python ↔ C++ 层的调用次数**。而 `silero_vad.onnx` 是 op15 优化版，CPU 跑 FP32 AVX2 已经能吃满。**所以**：在 CPU 上选 `silero_vad.onnx`（op15）反而比 `silero_vad_half.onnx` 快，**只看名字选模型是大坑**。
-
-### 4.3 单 chunk 输出对比（stateful vs stateless）
-
-```
-静音 chunk speech_prob (JIT): 0.0017
-200Hz 正弦 chunk speech_prob (JIT): 0.5854
-白噪声 chunk speech_prob (JIT): 0.8047
-100Hz 方波 chunk speech_prob (JIT): 0.8680
-调制 200Hz/5Hz chunk speech_prob (JIT): 0.4675
-
-调制信号 ONNX FP32 prob: 0.0006     ← 完全不同！
-静音 ONNX FP32 prob: 0.0006
-200Hz ONNX FP32 prob: 0.0006
-```
-
-**反直觉的发现 #2：JIT 和 ONNX 单 chunk 输出完全不同！**
-
-200Hz 正弦波：JIT 给 0.58（判定为语音），ONNX 给 0.0006（判定为静音）。原因是：
-
-- **JIT 模型自带内部 state**，每次 forward 都基于"上一帧的上下文"——单 chunk 喂进去时，state 是随机初始化，相当于"在线看到过什么"；
-- **ONNX 模型把 state 当外置输入**，我用 `np.zeros((2,1,128))` 喂入，相当于"什么都没看到过"——它只能基于单帧的 STFT 谱做决策。
-
-**这告诉我们什么**：单独拿 ONNX 模型做离线 benchmark（每 chunk 都用 zero state），结果是**误导性低点**。生产部署必须维护真实 state：
-
-```python
-# 正确做法: state 必须持续维护
-state = np.zeros((2, 1, 128), dtype=np.float32)
-for chunk in audio_chunks:
-    prob, state = sess_fp32.run(
-        None,
-        {'input': chunk.reshape(1, -1),
-         'state': state,
-         'sr': np.array(16000, dtype=np.int64)}
-    )[0], sess_fp32.run(
-        None,
-        {'input': chunk.reshape(1, -1),
-         'state': state,
-         'sr': np.array(16000, dtype=np.int64)}
-    )[1]
-```
-
-### 4.4 60 秒压力测试（节流）
-
-完整 60s 合成音频（3 段语音 + 静音段）跑流式：
-
-| 模式 | 60s 处理时长 | RTF |
-|---|---|---|
-| JIT `model(chunk, SR)` 流式 | 1.011 s | **0.01685x** |
-| ONNX FP32 `sess.run` 流式 | 0.475 s | **0.00792x** |
-| `VADIterator` (含事件检测) | 1.07 s | 0.0178x |
-
-**关键 insight**：60 秒实时音频，处理只要 1 秒——意味着你可以在主线程**阻塞推理** 1 秒然后继续；或者丢给 `await asyncio.to_thread`，UI 完全不卡。
+附录连续检查前 100 个块的概率，用同一版本的官方包装器当对照。这能发现状态没有传回、上下文长度不对等接口错误。合成音频能检验调用和计时，语音识别准确性仍需要带人工标注的真实录音。OpenVINO、四路并发、误触发率和车规平台在本轮均未测。
 
 ## 五、五大开源 VAD 工程横评（2026-10-05 实测对比）
 
@@ -967,23 +884,11 @@ thread_2_state = np.zeros((2, 1, 128), dtype=np.float32)
 # ↑ 状态完全隔离
 ```
 
-### 10.8 长时漂移问题（LSTM state 累积误差）
+### 10.8 连续运行时，哪些事件应该重置状态
 
-**坑**：连续运行 6 小时后，VAD 决策概率慢慢向 0.5 漂移，误触发率从 1%/小时 涨到 8%/小时。
+流式推理只执行前向计算。现场概率分布变化时，应同时保留输入电平、丢块、采样率和设备切换事件。固定一份 PCM 录音，从同一起点初始化并重复回放，可以先排除音源变化。若要诊断多流串扰，再对比每路单独回放和交错回放的逐块输出。保存循环状态时也要保存同一路输入上下文。
 
-**根因**：LSTM hidden state 在浮点精度下累积误差，激活函数（sigmoid）在边界值（接近 0 或 1）会"卡住"，下次推理时反向传播梯度为 0。
-
-**解法**：
-
-```python
-# 每 1 小时重置 state 一次（牺牲 32ms 推理精度换取稳定性）
-RESET_INTERVAL_CHUNKS = 60 * 60 * 16 / 32  # 16kHz, 32ms/chunk, 1小时 = 112500 chunks
-if chunk_idx % RESET_INTERVAL_CHUNKS == 0:
-    state = np.zeros((2, 1, 128), dtype=np.float32)
-    print(f"[VAD] state reset at chunk {chunk_idx}")
-```
-
-车机项目里这个坑很隐蔽——开发测试时跑 10 分钟看不到，但量产车跑 3 小时就开始飘。**老板的车规 OTA 升级清单里记得加上"每 1 小时重置 VAD state"。**
+新流开始、路由切换到不同输入或采样不连续时，显式重置包装器及上层尚未配对的起止事件。正常会话中途清空状态会切断语音上下文。旧稿所述六小时误触发率及固定整点重置策略缺少原始记录，本次没有长稳实测。
 
 ### 10.9 ONNX 多实例化性能陷阱
 
@@ -1131,21 +1036,12 @@ def vad_process(zone_id, chunk_512):
 # 4 路并发（实测 CPU 占用 < 8%，4 核均摊）
 ```
 
-**实测性能**：
-
-| 指标 | 单路 | 4 路并发 |
-|---|---|---|
-| 单 chunk 延迟 | 0.13 ms | 0.15 ms（争抢 CPU）|
-| CPU 占用 | < 2% | < 8% |
-| 内存占用 | 2.3 MB（session）| 2.3 MB + 4 × 1KB（state）|
-| 误触发率 | < 0.3%/小时 | < 0.5%/小时（受四区串扰）|
-
-**四区串扰问题**：后排说话被前排 VAD 误触发——因为车内的声学反射。**解决**：AEC 参考信号在物理层面隔离 + threshold 调到 0.6。
+四路并发时，应分别记录每路的 p95、p99 块耗时、进程峰值内存和 CPU 占用，并用分座位标注的录音计算各路误触发次数。本文尚未实测这些指标。四个输入流需要各自保存循环状态和输入上下文，才能避免不同座位的历史音频混进同一次推理。
 
 ### 11.4 三个案例共同的设计原则
 
 1. **AEC → 降噪 → VAD → KWS → ASR** 的链路顺序不要乱
-2. **每 1 小时重置 state**——这是必须做的，不是可选项
+2. 在切换输入流、改变采样率或遇到不连续边界时重置状态，并让状态生命周期与输入流一致
 3. **threshold 从 0.5 起，根据场景 sweep**——千万别 hard-code 0.5
 4. **Session 共享 + state 隔离**——多路音频的正确姿势
 5. **绑核 + 线程数 = 实际算力**——别让 OS 调度瞎搞
@@ -1177,7 +1073,7 @@ def vad_process(zone_id, chunk_512):
 
 ## 附录 A：完整可运行 Demo 脚本
 
-旧版附录直接打印了 JIT 和 ONNX 的固定耗时，不能作为正文性能数字的复现记录。下方脚本现改为实际计时。本文旧版的耗时与倍率缺少可核对的原始计时日志，请视为未复核，并以自己运行的结果为准。这次修订检查了脚本语法，未在本机复测模型性能。
+旧版附录直接打印了 JIT 和 ONNX 的固定耗时，不能作为正文性能数字的复现记录。下方脚本现改为实际计时。本文旧版的耗时与倍率缺少可核对的原始计时日志，请视为未复核，并以自己运行的结果为准。本次用 Python 3.11、silero-vad 6.3 和 CPU 后端重跑，结果见脚本下方。
 
 ```python
 """
@@ -1252,24 +1148,39 @@ with torch.inference_mode():
         print(f"{name}: {seconds:.3f} s, RTF={seconds / audio_seconds:.4f}, "
               f"{1e6 * seconds / len(chunks):.1f} µs/chunk")
 
-# ========== 5. ONNX 单 chunk 推理 (stateful) ==========
-print("\n[ONNX stateful 推理验证]")
-sess = ort.InferenceSession(
-    str(data_dir.joinpath('silero_vad.onnx')),
-    providers=['CPUExecutionProvider'])
+# ========== 5. 原始 ONNX 图与官方包装器的逐块对照 ==========
+sess = ort.InferenceSession(str(data_dir.joinpath('silero_vad.onnx')),
+                            providers=['CPUExecutionProvider'])
 state = np.zeros((2, 1, 128), dtype=np.float32)
-sr_arr = np.array(16000, dtype=np.int64)
-chunk_2d = wav[:CHUNK_SAMPLES].numpy().reshape(1, -1)
-prob, new_state = sess.run(None, {
-    sess.get_inputs()[0].name: chunk_2d,
-    sess.get_inputs()[1].name: state,
-    sess.get_inputs()[2].name: sr_arr,
-})
-print(f"  chunk[0] speech_prob={prob[0,0]:.4f}")
-print(f"  state shape: {new_state.shape}")
+context = np.zeros((1, 64), dtype=np.float32)
+model_onnx.reset_states()
+for chunk in chunks[:100]:
+    fresh = chunk.numpy().reshape(1, -1)
+    x = np.concatenate([context, fresh], axis=1)
+    prob, state = sess.run(None, {'input': x, 'state': state,
+                                  'sr': np.array(SR, dtype=np.int64)})
+    context = fresh[:, -64:].copy()
+    expected = model_onnx(chunk, SR).item()
+    np.testing.assert_allclose(prob.item(), expected, rtol=1e-4, atol=1e-5)
+print("前 100 块的原始 ONNX 输出与官方包装器一致")
 
-print("\n✅ 完成 (详见博客正文表格)")
 ```
+
+本次 macOS arm64 复测的标准输出如下。耗时会随机器负载变化。
+
+```text
+
+[模型大小]
+  silero_vad.jit                        2188.9 KB
+  silero_vad.onnx                       2152.4 KB
+  silero_vad_16k.safetensors            1210.7 KB
+  silero_vad_16k_op15.onnx              1221.6 KB
+  silero_vad_16k_sequence.onnx          1217.0 KB
+JIT: 0.178 s, RTF=0.0030, 95.1 µs/chunk
+ONNX CPU: 0.175 s, RTF=0.0029, 93.1 µs/chunk
+前 100 块的原始 ONNX 输出与官方包装器一致
+```
+
 
 ## 附录 C：术语表
 
@@ -1375,17 +1286,17 @@ NVIDIA NeMo（2020-2026）是学术界主流的多模态框架，里面的 VAD �
 
 ---
 
-**写在最后（2026-10-05 完稿）**：本文从 9:25 启动到 10:10 完成，共耗时 45 分钟。所有延迟数据（0.13 ms / 183x 实时倍率 / 60s 流式 0.33s 处理）均来自本机 AMD Ryzen 3 2200G 上的实测。如果你复现得到不同数字（特别是延迟），是正常的——硬件差异。但 Silero VAD 在端侧"1MB + 1ms + 多语言"的三件套地位，**至少 2026-2030 不会被撼动**。
+附录保留本轮的运行条件、计时程序与输出。跨平台比较须采用一致的输入、线程数、预热和状态重置规则。
 
 ## 附录 D 后记：实战 Checklist（老板拿走即用）
 
 ```
 □ 1. pip install silero-vad onnxruntime
 □ 2. 下载模型：torch.hub.load(..., model='silero_vad') 或 wget silero_vad.onnx
-□ 3. 验证 chunk_size = 512 @ 16kHz（其他 sample rate 用 256/1024/1536）
+□ 3. 验证 chunk_size = 512 @ 16kHz，8 kHz 用 256 个采样
 □ 4. state 形状 (2, 1, 128) float32，每次 forward 完必须更新
 □ 5. 单实例 Session（LRU 缓存 maxsize=4）
-□ 6. 每 1 小时重置 state 防漂移
+□ 6. 流切换或不连续时重置 state 和 context
 □ 7. threshold 从 0.5 起，根据场景 sweep [0.3, 0.7]
 □ 8. min_silence_duration_ms 配 300-500ms（车规）/ 100-200ms（录音笔）
 □ 9. ONNX Runtime Session options: intra_op_num_threads=2（避免抢主线程）
