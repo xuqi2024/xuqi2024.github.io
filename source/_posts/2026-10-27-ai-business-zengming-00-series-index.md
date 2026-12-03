@@ -176,13 +176,13 @@ graph LR
 | # | 篇目 | 解决什么问题 | 状态 |
 |---|---|---|---|
 | 00 | **本文：系列总览** | 6 章全景与底层逻辑主线 | ✅ |
-| 01 | [AI 产业化三阶段](/2026/10/27/ai-business-zengming-01-ai-industrialization-3-stages/) | 技术能力如何走向系统结构 | ✅ |
-| 02 | [智能复利与黑洞效应](/2026/10/27/ai-business-zengming-02-intelligence-compounding-black-hole/) | AI 时代新的增长与优势机制 | ✅ |
-| 03 | [一人千面](/2026/10/27/ai-business-zengming-03-one-person-thousand-faces/) | 商业范式为何从匹配转向生成 | ✅ |
-| 04 | [AI 时代的组织新逻辑](/2026/10/27/ai-business-zengming-04-ai-era-organization/) | 没有岗位和层级的组织怎么运转 | ✅ |
-| 05 | [智能战略](/2026/10/27/ai-business-zengming-05-vision-driven-strategy/) | 愿景驱动的战略生成系统如何搭建 | ✅ |
-| 06 | [新文明的起点](/2026/10/27/ai-business-zengming-06-new-civilization/) | 智能成为新生产主体意味着什么 | ✅ |
-| 07 | [全书贯通](/2026/10/27/ai-business-zengming-07-full-book-synthesis/) | 五层如何由同一机制驱动 | ✅ |
+| 01 | [AI 产业化三阶段](/2026/10/27/2026-10-27-ai-business-zengming-01-ai-industrialization-3-stages/) | 技术能力如何走向系统结构 | ✅ |
+| 02 | [智能复利与黑洞效应](/2026/10/27/2026-10-27-ai-business-zengming-02-intelligence-compounding-black-hole/) | AI 时代新的增长与优势机制 | ✅ |
+| 03 | [一人千面](/2026/10/27/2026-10-27-ai-business-zengming-03-one-person-thousand-faces/) | 商业范式为何从匹配转向生成 | ✅ |
+| 04 | [AI 时代的组织新逻辑](/2026/10/27/2026-10-27-ai-business-zengming-04-ai-era-organization/) | 没有岗位和层级的组织怎么运转 | ✅ |
+| 05 | [智能战略](/2026/10/27/2026-10-27-ai-business-zengming-05-vision-driven-strategy/) | 愿景驱动的战略生成系统如何搭建 | ✅ |
+| 06 | [新文明的起点](/2026/10/27/2026-10-27-ai-business-zengming-06-new-civilization/) | 智能成为新生产主体意味着什么 | ✅ |
+| 07 | [全书贯通](/2026/10/27/2026-10-27-ai-business-zengming-07-full-book-synthesis/) | 五层如何由同一机制驱动 | ✅ |
 
 **建议的阅读顺序是 00 → 01 → 02 → 03 → 04 → 05 → 06**，这是书本身的顺序，因为 03 章的"智能调度"直接承接 01 章的"调度"，02 章的"60 分奇点"又是 03 章"调度壁垒"的商业前提。
 

@@ -27,11 +27,11 @@ series: effective-cpp
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [让自己习惯 C++](/2026/06/18/effective-cpp-01-accustom-cplusplus/) | ✅ 已发布 |
-| 2 | [构造/析构/赋值](/2026/06/18/effective-cpp-02-constructors-destructors/) | ✅ 已发布 |
-| 3 | [资源管理](/2026/06/18/effective-cpp-03-resource-management/) | ✅ 已发布 |
-| 4 | [本文：设计与声明](/2026/06/18/effective-cpp-04-designs-and-declarations/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [让自己习惯 C++](/2026/06/18/2026-06-18-effective-cpp-01-accustom-cplusplus/) | ✅ 已发布 |
+| 2 | [构造/析构/赋值](/2026/06/18/2026-06-18-effective-cpp-02-constructors-destructors/) | ✅ 已发布 |
+| 3 | [资源管理](/2026/06/18/2026-06-18-effective-cpp-03-resource-management/) | ✅ 已发布 |
+| 4 | [本文：设计与声明](/2026/06/18/2026-06-18-effective-cpp-04-designs-and-declarations/) | ✅ 已发布 |
 | 5 | 实现：让类"用得顺手" | 🔜 计划中 |
 | ... | ... | ... |
 
@@ -1181,11 +1181,11 @@ int main() {
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [让自己习惯 C++](/2026/06/18/effective-cpp-01-accustom-cplusplus/) | ✅ 已发布 |
-| 2 | [构造/析构/赋值](/2026/06/18/effective-cpp-02-constructors-destructors/) | ✅ 已发布 |
-| 3 | [资源管理](/2026/06/18/effective-cpp-03-resource-management/) | ✅ 已发布 |
-| 4 | [本文：设计与声明](/2026/06/18/effective-cpp-04-designs-and-declarations/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [让自己习惯 C++](/2026/06/18/2026-06-18-effective-cpp-01-accustom-cplusplus/) | ✅ 已发布 |
+| 2 | [构造/析构/赋值](/2026/06/18/2026-06-18-effective-cpp-02-constructors-destructors/) | ✅ 已发布 |
+| 3 | [资源管理](/2026/06/18/2026-06-18-effective-cpp-03-resource-management/) | ✅ 已发布 |
+| 4 | [本文：设计与声明](/2026/06/18/2026-06-18-effective-cpp-04-designs-and-declarations/) | ✅ 已发布 |
 | 5 | 实现：让类"用得顺手" | 🔜 计划中 |
 | 6 | 继承与面向对象 | 🔜 计划中 |
 | 7 | 模板与泛型 | 🔜 计划中 |

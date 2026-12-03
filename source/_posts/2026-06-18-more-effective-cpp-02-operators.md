@@ -27,9 +27,9 @@ series: more-effective-cpp
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/more-effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [基础议题](/2026/06/18/more-effective-cpp-01-basics/) | ✅ 已发布 |
-| 2 | [本文：操作符](/2026/06/18/more-effective-cpp-02-operators/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-more-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [基础议题](/2026/06/19/2026-06-18-more-effective-cpp-01-basics/) | ✅ 已发布 |
+| 2 | [本文：操作符](/2026/06/19/2026-06-18-more-effective-cpp-02-operators/) | ✅ 已发布 |
 | 3 | 异常（上）：异常安全 + RAII | 🔜 计划中 |
 | ... | ... | ... |
 
@@ -792,9 +792,9 @@ int main() {
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/more-effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [基础议题](/2026/06/18/more-effective-cpp-01-basics/) | ✅ 已发布 |
-| 2 | [本文：操作符](/2026/06/18/more-effective-cpp-02-operators/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-more-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [基础议题](/2026/06/19/2026-06-18-more-effective-cpp-01-basics/) | ✅ 已发布 |
+| 2 | [本文：操作符](/2026/06/19/2026-06-18-more-effective-cpp-02-operators/) | ✅ 已发布 |
 | 3 | 异常（上）：异常安全 + RAII | 🔜 计划中 |
 | 4 | 异常（下）：异常规格、throw 列表、构造异常 | 🔜 计划中 |
 | 5 | 效率（上）：lazy evaluation、临时对象、RVO | 🔜 计划中 |

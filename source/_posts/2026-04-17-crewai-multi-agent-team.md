@@ -11,7 +11,7 @@ tags:
 description: "📚 AI Agent 开源框架实战系列（3/6） | ⬅️ 上一篇：LangGraph：用状态图构建有记忆的 AI 工作流 | ➡️ 下一篇：AutoGen：让多个 AI Agent 对话协作 |…"
 ---
 
-> 📚 **AI Agent 开源框架实战系列**（3/6） | ⬅️ 上一篇：[LangGraph：用状态图构建有记忆的 AI 工作流](/2026/04/17/langgraph-stateful-workflow/) | ➡️ 下一篇：[AutoGen：让多个 AI Agent 对话协作](/2026/04/17/autogen-multi-agent-conversation/) | 🔗 [配套代码仓库](https://github.com/xuqi2024/ai-agent-tutorials)
+> 📚 **AI Agent 开源框架实战系列**（3/6） | ⬅️ 上一篇：[LangGraph：用状态图构建有记忆的 AI 工作流](/2026/04/17/2026-04-17-langgraph-stateful-workflow/) | ➡️ 下一篇：[AutoGen：让多个 AI Agent 对话协作](/2026/04/17/2026-04-17-autogen-multi-agent-conversation/) | 🔗 [配套代码仓库](https://github.com/xuqi2024/ai-agent-tutorials)
 
 
 ## 开篇钩子：一个 AI 不够用，我需要一个 AI "团队"

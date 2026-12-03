@@ -22,8 +22,8 @@ series: poco-craton
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [POCO 是什么？为什么我决定用 C++ 重写整个网关](/2026/06/17/poco-01-why-poco/) | ✅ 已发布 |
-| 2 | [本文：Foundation 核心三件套](/2026/06/19/poco-02-foundation-core/) | ✅ 已发布 |
+| 1 | [POCO 是什么？为什么我决定用 C++ 重写整个网关](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | [本文：Foundation 核心三件套](/2026/06/19/2026-06-19-poco-02-foundation-core/) | ✅ 已发布 |
 | 3 | Foundation 进阶：线程池、文件系统、日期时间 | 🔜 计划中 |
 | 4 | Net 库：Socket / TCPServer / HTTPClient | 🔜 计划中 |
 | 5 | Net 进阶：SSL / 异步 IO / Reactor 模式 | 🔜 计划中 |
@@ -2266,8 +2266,8 @@ Poco::IntrusivePtr<Foo> p(new Foo);  // ✅
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [POCO 是什么？为什么我决定用 C++ 重写整个网关](/2026/06/17/poco-01-why-poco/) | ✅ 已发布 |
-| 2 | [本文：Foundation 核心三件套](/2026/06/19/poco-02-foundation-core/) | ✅ 已发布 |
+| 1 | [POCO 是什么？为什么我决定用 C++ 重写整个网关](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | [本文：Foundation 核心三件套](/2026/06/19/2026-06-19-poco-02-foundation-core/) | ✅ 已发布 |
 | 3 | Foundation 进阶：线程池、文件系统、日期时间 | 🔜 计划中 |
 | 4 | Net 库：Socket / TCPServer / HTTPClient | 🔜 计划中 |
 | 5 | Net 进阶：SSL / 异步 IO / Reactor 模式 | 🔜 计划中 |

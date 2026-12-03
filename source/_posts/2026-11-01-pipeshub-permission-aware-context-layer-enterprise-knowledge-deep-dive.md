@@ -1277,7 +1277,7 @@ PipesHub 的贡献是给这个品类加上了**权限维度**——这恰好是�
 
 **趋势二：失败语义正在成为基础设施的核心质量指标。**
 
-PipesHub 区分「无权」和「不知道」，区分「空结果」和「超时」。这和我在 [nono](/2026/10/08/2026-10-08-nono-agent-runtime-security-zero-latency-kernel-sandbox-sigstore-supply-chain-architecture-deep-dive/) 和 [microsoft/agent-governance-toolkit](/2026/10/13/) 里看到的 fail-closed 是同一条脉络，但 PipesHub 更进一步——它不仅拒绝放行，还拒绝**用错误的理由拒绝**。
+PipesHub 区分「无权」和「不知道」，区分「空结果」和「超时」。这和我在 [nono](/2026/10/08/2026-10-08-nono-agent-runtime-security-zero-latency-kernel-sandbox-sigstore-supply-chain-architecture-deep-dive/) 和 [microsoft/agent-governance-toolkit](/2026/10/13/2026-10-13-microsoft-agent-governance-toolkit-owasp-os-kernel-policy-engine-deep-dive/) 里看到的 fail-closed 是同一条脉络，但 PipesHub 更进一步——它不仅拒绝放行，还拒绝**用错误的理由拒绝**。
 
 **趋势三：上下文压缩正在从「技巧」变成「有契约的工程」。**
 

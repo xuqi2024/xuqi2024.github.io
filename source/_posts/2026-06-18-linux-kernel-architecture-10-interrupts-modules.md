@@ -27,18 +27,18 @@ series: linux-kernel-architecture
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/linux-kernel-architecture-00-series-index/) | ✅ 已发布 |
-| 1 | [内核架构总览 + 进程管理](/2026/06/18/linux-kernel-architecture-01-process-management/) | ✅ 已发布 |
-| 2 | [进程地址空间](/2026/06/18/linux-kernel-architecture-02-process-address-space/) | ✅ 已发布 |
-| 3 | [内存管理基础](/2026/06/18/linux-kernel-architecture-03-memory-management-basics/) | ✅ 已发布 |
-| 4 | [内存分配器与回收](/2026/06/18/linux-kernel-architecture-04-memory-allocation/) | ✅ 已发布 |
-| 5 | [虚拟文件系统 VFS](/2026/06/18/linux-kernel-architecture-05-vfs/) | ✅ 已发布 |
-| 6 | [Ext 文件系统族](/2026/06/18/linux-kernel-architecture-06-ext-filesystem/) | ✅ 已发布 |
-| 7 | [块 I/O 层](/2026/06/18/linux-kernel-architecture-07-block-io/) | ✅ 已发布 |
-| 8 | [设备驱动 + 网络栈](/2026/06/18/linux-kernel-architecture-08-drivers-network/) | ✅ 已发布 |
-| 9 | [内核同步 + 定时器](/2026/06/18/linux-kernel-architecture-09-synchronization-timers/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/19/2026-06-18-linux-kernel-architecture-00-series-index/) | ✅ 已发布 |
+| 1 | [内核架构总览 + 进程管理](/2026/06/19/2026-06-18-linux-kernel-architecture-01-process-management/) | ✅ 已发布 |
+| 2 | [进程地址空间](/2026/06/19/2026-06-18-linux-kernel-architecture-02-process-address-space/) | ✅ 已发布 |
+| 3 | [内存管理基础](/2026/06/19/2026-06-18-linux-kernel-architecture-03-memory-management-basics/) | ✅ 已发布 |
+| 4 | [内存分配器与回收](/2026/06/19/2026-06-18-linux-kernel-architecture-04-memory-allocation/) | ✅ 已发布 |
+| 5 | [虚拟文件系统 VFS](/2026/06/19/2026-06-18-linux-kernel-architecture-05-vfs/) | ✅ 已发布 |
+| 6 | [Ext 文件系统族](/2026/06/19/2026-06-18-linux-kernel-architecture-06-ext-filesystem/) | ✅ 已发布 |
+| 7 | [块 I/O 层](/2026/06/19/2026-06-18-linux-kernel-architecture-07-block-io/) | ✅ 已发布 |
+| 8 | [设备驱动 + 网络栈](/2026/06/19/2026-06-18-linux-kernel-architecture-08-drivers-network/) | ✅ 已发布 |
+| 9 | [内核同步 + 定时器](/2026/06/19/2026-06-18-linux-kernel-architecture-09-synchronization-timers/) | ✅ 已发布 |
 | 10 | **本文：中断下半部 + 模块** | ✅ 已发布 |
-| 11 | [内核启动 + 附录速查](/2026/06/18/linux-kernel-architecture-11-boot-appendix/) | 🔜 计划中 |
+| 11 | [内核启动 + 附录速查](/2026/06/19/2026-06-18-linux-kernel-architecture-11-boot-appendix/) | 🔜 计划中 |
 
 ---
 
@@ -866,18 +866,18 @@ graph TB
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/linux-kernel-architecture-00-series-index/) | ✅ 已发布 |
-| 1 | [内核架构总览 + 进程管理](/2026/06/18/linux-kernel-architecture-01-process-management/) | ✅ 已发布 |
-| 2 | [进程地址空间](/2026/06/18/linux-kernel-architecture-02-process-address-space/) | ✅ 已发布 |
-| 3 | [内存管理基础](/2026/06/18/linux-kernel-architecture-03-memory-management-basics/) | ✅ 已发布 |
-| 4 | [内存分配器与回收](/2026/06/18/linux-kernel-architecture-04-memory-allocation/) | ✅ 已发布 |
-| 5 | [虚拟文件系统 VFS](/2026/06/18/linux-kernel-architecture-05-vfs/) | ✅ 已发布 |
-| 6 | [Ext 文件系统族](/2026/06/18/linux-kernel-architecture-06-ext-filesystem/) | ✅ 已发布 |
-| 7 | [块 I/O 层](/2026/06/18/linux-kernel-architecture-07-block-io/) | ✅ 已发布 |
-| 8 | [设备驱动 + 网络栈](/2026/06/18/linux-kernel-architecture-08-drivers-network/) | ✅ 已发布 |
-| 9 | [内核同步 + 定时器](/2026/06/18/linux-kernel-architecture-09-synchronization-timers/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/19/2026-06-18-linux-kernel-architecture-00-series-index/) | ✅ 已发布 |
+| 1 | [内核架构总览 + 进程管理](/2026/06/19/2026-06-18-linux-kernel-architecture-01-process-management/) | ✅ 已发布 |
+| 2 | [进程地址空间](/2026/06/19/2026-06-18-linux-kernel-architecture-02-process-address-space/) | ✅ 已发布 |
+| 3 | [内存管理基础](/2026/06/19/2026-06-18-linux-kernel-architecture-03-memory-management-basics/) | ✅ 已发布 |
+| 4 | [内存分配器与回收](/2026/06/19/2026-06-18-linux-kernel-architecture-04-memory-allocation/) | ✅ 已发布 |
+| 5 | [虚拟文件系统 VFS](/2026/06/19/2026-06-18-linux-kernel-architecture-05-vfs/) | ✅ 已发布 |
+| 6 | [Ext 文件系统族](/2026/06/19/2026-06-18-linux-kernel-architecture-06-ext-filesystem/) | ✅ 已发布 |
+| 7 | [块 I/O 层](/2026/06/19/2026-06-18-linux-kernel-architecture-07-block-io/) | ✅ 已发布 |
+| 8 | [设备驱动 + 网络栈](/2026/06/19/2026-06-18-linux-kernel-architecture-08-drivers-network/) | ✅ 已发布 |
+| 9 | [内核同步 + 定时器](/2026/06/19/2026-06-18-linux-kernel-architecture-09-synchronization-timers/) | ✅ 已发布 |
 | 10 | **本文：中断下半部 + 模块** | ✅ 已发布 |
-| 11 | [内核启动 + 附录速查](/2026/06/18/linux-kernel-architecture-11-boot-appendix/) | 🔜 计划中 |
+| 11 | [内核启动 + 附录速查](/2026/06/19/2026-06-18-linux-kernel-architecture-11-boot-appendix/) | 🔜 计划中 |
 
 ---
 

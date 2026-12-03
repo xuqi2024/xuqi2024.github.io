@@ -27,12 +27,12 @@ series: more-effective-cpp
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/more-effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [基础议题](/2026/06/18/more-effective-cpp-01-basics/) | ✅ 已发布 |
-| 2 | [操作符](/2026/06/18/more-effective-cpp-02-operators/) | ✅ 已发布 |
-| 3 | [异常（上）](/2026/06/18/more-effective-cpp-03-exceptions-part1/) | ✅ 已发布 |
-| 4 | [异常（下）](/2026/06/18/more-effective-cpp-04-exceptions-part2/) | ✅ 已发布 |
-| 5 | [本文：效率（上）](/2026/06/18/more-effective-cpp-05-efficiency-part1/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-more-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [基础议题](/2026/06/19/2026-06-18-more-effective-cpp-01-basics/) | ✅ 已发布 |
+| 2 | [操作符](/2026/06/19/2026-06-18-more-effective-cpp-02-operators/) | ✅ 已发布 |
+| 3 | [异常（上）](/2026/06/19/2026-06-18-more-effective-cpp-03-exceptions-part1/) | ✅ 已发布 |
+| 4 | [异常（下）](/2026/06/19/2026-06-18-more-effective-cpp-04-exceptions-part2/) | ✅ 已发布 |
+| 5 | [本文：效率（上）](/2026/06/19/2026-06-18-more-effective-cpp-05-efficiency-part1/) | ✅ 已发布 |
 | 6 | 效率（下）：重载、operator new、内存池、inline | 🔜 计划中 |
 | 7 | 技术：虚拟构造、智能指针、引用计数、双重分派 | 🔜 计划中 |
 | 8 | 杂项 + 总结：未来时态、标准库、命名空间 | 🔜 计划中 |
@@ -939,12 +939,12 @@ int main() {
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/more-effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [基础议题](/2026/06/18/more-effective-cpp-01-basics/) | ✅ 已发布 |
-| 2 | [操作符](/2026/06/18/more-effective-cpp-02-operators/) | ✅ 已发布 |
-| 3 | [异常（上）](/2026/06/18/more-effective-cpp-03-exceptions-part1/) | ✅ 已发布 |
-| 4 | [异常（下）](/2026/06/18/more-effective-cpp-04-exceptions-part2/) | ✅ 已发布 |
-| 5 | [本文：效率（上）](/2026/06/18/more-effective-cpp-05-efficiency-part1/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-more-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [基础议题](/2026/06/19/2026-06-18-more-effective-cpp-01-basics/) | ✅ 已发布 |
+| 2 | [操作符](/2026/06/19/2026-06-18-more-effective-cpp-02-operators/) | ✅ 已发布 |
+| 3 | [异常（上）](/2026/06/19/2026-06-18-more-effective-cpp-03-exceptions-part1/) | ✅ 已发布 |
+| 4 | [异常（下）](/2026/06/19/2026-06-18-more-effective-cpp-04-exceptions-part2/) | ✅ 已发布 |
+| 5 | [本文：效率（上）](/2026/06/19/2026-06-18-more-effective-cpp-05-efficiency-part1/) | ✅ 已发布 |
 | 6 | 效率（下）：重载、operator new、内存池、inline | 🔜 计划中 |
 | 7 | 技术：虚拟构造、智能指针、引用计数、双重分派 | 🔜 计划中 |
 | 8 | 杂项 + 总结：未来时态、标准库、命名空间 | 🔜 计划中 |

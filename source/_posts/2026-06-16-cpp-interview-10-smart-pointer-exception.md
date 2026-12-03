@@ -1958,22 +1958,22 @@ A：static_cast 编译期、dynamic_cast 多态、const_cast 去 const、reinter
 
 | 篇章 | 主题 | 核心内容 | 链接 |
 |------|------|---------|------|
-| 第 1 篇 | 基础语法 | 数据类型、运算符、流程控制 | [查看](/2026/05/16/cpp-interview-01-basics/) |
-| 第 2 篇 | 指针与内存 | 指针运算、数组指针、动态内存 | [查看](/2026/05/17/cpp-interview-02-pointer-memory/) |
-| 第 3 篇 | 引用与 const | 左值引用、右值引用、const 规则 | [查看](/2026/05/18/cpp-interview-03-reference-const/) |
-| 第 4 篇 | 类与对象 | 封装、构造函数、成员函数 | [查看](/2026/05/19/cpp-interview-04-class-object/) |
-| 第 5 篇 | 继承与多态 | 虚函数、菱形继承、动态绑定 | [查看](/2026/05/20/cpp-interview-05-inheritance-polymorphism/) |
-| 第 6 篇 | 模板与泛型 | 函数模板、类模板、模板特化 | [查看](/2026/05/21/cpp-interview-06-template-generic/) |
-| 第 7 篇 | STL 容器 | vector、list、map、unordered_map | [查看](/2026/05/22/cpp-interview-07-stl-containers/) |
-| 第 8 篇 | STL 算法与迭代器 | 迭代器分类、常用算法、lambda | [查看](/2026/05/23/cpp-interview-08-stl-algorithms/) |
-| 第 9 篇 | 移动语义与完美转发 | 右值引用、std::move、std::forward | [查看](/2026/05/24/cpp-interview-09-move-forward/) |
+| 第 1 篇 | 基础语法 | 数据类型、运算符、流程控制 | 原目录条目 |
+| 第 2 篇 | 指针与内存 | 指针运算、数组指针、动态内存 | [相关章节](/2026/06/16/2026-06-16-cpp-interview-01-pointers-references/) |
+| 第 3 篇 | 引用与 const | 左值引用、右值引用、const 规则 | [相关章节](/2026/06/16/2026-06-16-cpp-interview-01-pointers-references/) |
+| 第 4 篇 | 类与对象 | 封装、构造函数、成员函数 | [相关章节](/2026/06/16/2026-06-16-cpp-interview-03-class-object/) |
+| 第 5 篇 | 继承与多态 | 虚函数、菱形继承、动态绑定 | [相关章节](/2026/06/16/2026-06-16-cpp-interview-04-inheritance-polymorphism/) |
+| 第 6 篇 | 模板与泛型 | 函数模板、类模板、模板特化 | [相关章节](/2026/06/16/2026-06-16-cpp-interview-05-templates/) |
+| 第 7 篇 | STL 容器 | vector、list、map、unordered_map | [相关章节](/2026/06/16/2026-06-16-cpp-interview-07-stl-sequential-containers/) |
+| 第 8 篇 | STL 算法与迭代器 | 迭代器分类、常用算法、lambda | 原目录条目 |
+| 第 9 篇 | 移动语义与完美转发 | 右值引用、std::move、std::forward | 原目录条目 |
 | **第 10 篇** | **智能指针与异常** | **unique_ptr、shared_ptr、weak_ptr、noexcept** | **本文** |
-| 第 11 篇 | 多线程编程 | thread、mutex、condition_variable | [查看](/2026/05/26/cpp-interview-11-multithreading/) |
-| 第 12 篇 | 原子操作与内存模型 | atomic、memory_order、lock-free | [查看](/2026/05/27/cpp-interview-12-atomic-memory-model/) |
-| 第 13 篇 | C++11/14/17 新特性 | lambda、optional、variant、structured binding | [查看](/2026/05/28/cpp-interview-13-modern-cpp-features/) |
-| 第 14 篇 | 编译与链接 | 预处理、编译、汇编、链接过程 | [查看](/2026/05/29/cpp-interview-14-compile-link/) |
-| 第 15 篇 | 性能优化 | 缓存友好、内联、避免拷贝 | [查看](/2026/05/30/cpp-interview-15-performance/) |
-| 第 16 篇 | 设计模式与实战 | 单例、工厂、观察者、RAII 实践 | [查看](/2026/05/31/cpp-interview-16-design-patterns/) |
+| 第 11 篇 | 多线程编程 | thread、mutex、condition_variable | [相关章节](/2026/06/16/2026-06-16-cpp-interview-18-thread-deep-dive/) |
+| 第 12 篇 | 原子操作与内存模型 | atomic、memory_order、lock-free | 原目录条目 |
+| 第 13 篇 | C++11/14/17 新特性 | lambda、optional、variant、structured binding | 原目录条目 |
+| 第 14 篇 | 编译与链接 | 预处理、编译、汇编、链接过程 | [相关章节](/2026/06/16/2026-06-16-cpp-interview-11-compile-link/) |
+| 第 15 篇 | 性能优化 | 缓存友好、内联、避免拷贝 | 原目录条目 |
+| 第 16 篇 | 设计模式与实战 | 单例、工厂、观察者、RAII 实践 | [相关章节](/2026/06/17/2026-06-16-cpp-interview-23-design-patterns/) |
 
 > 建议按顺序阅读，每篇都有代码实战。如果你只想快速突击面试，重点看第 1、5、7、10、11、13 篇。
 
@@ -2002,3 +2002,4 @@ A：static_cast 编译期、dynamic_cast 多态、const_cast 去 const、reinter
 **有任何问题或想看的内容，欢迎评论区留言。**
 
 > 本文是「C++ 面试题集锦」系列第 10 篇，全系列 16 篇正在连载中。
+旧目录中保留了原计划的章名，已发布的篇目可从[系列索引](/2026/06/16/2026-06-16-cpp-interview-series-index/)进入。

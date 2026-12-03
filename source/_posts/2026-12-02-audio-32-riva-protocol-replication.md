@@ -1942,7 +1942,7 @@ for mod,label in ((a,'riva_asr'),(t,'riva_tts')):
 `WordInfo` 里还有 `speaker_tag` 和 `start_time` / `end_time`，
 说明 Riva 原生支持**带时间戳的词级对齐**和**说话人标注**。
 
-> **对本系列读者的价值**：你在 [Day 25（说话人分离三路横评）](/2026/11/05/audio-25-speaker-diarization-three-ways/)
+> **对本系列读者的价值**：你在 [Day 25（说话人分离三路横评）](/2026/11/05/2026-11-05-audio-25-speaker-diarization-three-ways/)
 > 里看到的 diarization，在 Riva 这里是通过 `diarization_config`
 > （`enable_speaker_diarization` + `max_speaker_count`）接进去的。
 > **也就是说，Riva 协议层天然预留了 diarization 的挂载点**——

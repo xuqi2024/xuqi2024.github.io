@@ -927,5 +927,5 @@ print(f"Workflow finished: {status}, reason: {reason}")
 
 **参考阅读**：
 - 2026-07-08 [Parlant 对话治理引擎深度解析](/2026/07/08/2026-07-08-parlant-conversation-control-engine-context-engineering-deep-dive/) —— Runtime Context Engineering 替代 Prompt Engineering
-- 2026-07-12 [InsForge Agent BaaS 深度解析](/2026/07/12/2026-07-12-insforge-coding-agent-supabase-baas-architecture-deep-dive/) —— Coding Agent 后端中台
+- 2026-07-12 [InsForge Agent BaaS 深度解析](/2026/07/12/2026-07-12-insforge-coding-agent-backend-baas-mcp-server-architecture-deep-dive/) —— Coding Agent 后端中台
 - 2026-07-06 [planning-with-files 深度解析](/2026/07/06/2026-07-06-planning-with-files-persistent-planning-manus-style-deep-dive/) —— Coding Agent 持久化规划层

@@ -26,9 +26,9 @@ series: effective-cpp
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [让自己习惯 C++](/2026/06/18/effective-cpp-01-accustom-cplusplus/) | ✅ 已发布 |
-| 2 | [本文：构造/析构/赋值](/2026/06/18/effective-cpp-02-constructors-destructors/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [让自己习惯 C++](/2026/06/18/2026-06-18-effective-cpp-01-accustom-cplusplus/) | ✅ 已发布 |
+| 2 | [本文：构造/析构/赋值](/2026/06/18/2026-06-18-effective-cpp-02-constructors-destructors/) | ✅ 已发布 |
 | 3 | 资源管理：RAII 范式与智能指针 | 🔜 计划中 |
 | ... | ... | ... |
 
@@ -1573,9 +1573,9 @@ int main() {
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [让自己习惯 C++](/2026/06/18/effective-cpp-01-accustom-cplusplus/) | ✅ 已发布 |
-| 2 | [本文：构造/析构/赋值](/2026/06/18/effective-cpp-02-constructors-destructors/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [让自己习惯 C++](/2026/06/18/2026-06-18-effective-cpp-01-accustom-cplusplus/) | ✅ 已发布 |
+| 2 | [本文：构造/析构/赋值](/2026/06/18/2026-06-18-effective-cpp-02-constructors-destructors/) | ✅ 已发布 |
 | 3 | 资源管理：RAII 范式与智能指针 | 🔜 计划中 |
 | ... | ... | ... |
 | 11 | 杂项 + 总结 | 🔜 计划中 |

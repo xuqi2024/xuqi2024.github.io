@@ -22,18 +22,18 @@ series: poco-craton
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [POCO 是什么？为什么我决定用 C++ 重写整个网关](/2026/06/17/poco-01-why-poco/) | ✅ 已发布 |
-| 2 | [Foundation 核心三件套：智能指针/字符串/异常](/2026/06/19/poco-02-foundation-core/) | ✅ 已发布 |
-| 3 | [Foundation 进阶：线程池/文件系统/日期时间](/2026/06/21/poco-03-foundation-advanced/) | ✅ 已发布 |
-| 4 | [Net 库：Socket / TCPServer / HTTPClient](/2026/06/23/poco-04-net-basic/) | ✅ 已发布 |
-| 5 | [Net 进阶：SSL / 异步 IO / Reactor 模式](/2026/06/25/poco-05-net-async/) | ✅ 已发布 |
-| 6 | [Crypto / JWT / TLS 1.3 实战](/2026/06/27/poco-06-crypto/) | ✅ 已发布 |
-| 7 | [Util 库：配置/日志/进程守护](/2026/06/29/poco-07-util/) | ✅ 已发布 |
-| 8 | [POCO 选型决策树：什么时候用/不用 POCO](/2026/07/01/poco-08-decision-tree/) | ✅ 已发布 |
-| 9 | [Craton 自研 01：基于 POCO 的 RPC 框架骨架](/2026/07/03/craton-01-rpc-skeleton/) | ✅ 已发布 |
-| 10 | [Craton 自研 02：服务注册与发现](/2026/07/05/craton-02-service-discovery/) | ✅ 已发布 |
-| 11 | [Craton 自研 03：分布式追踪与监控](/2026/07/07/craton-03-tracing/) | ✅ 已发布 |
-| 12 | [Craton 自研 04：性能压测与对标](/2026/07/09/craton-04-benchmark/) | ✅ 已发布 |
+| 1 | [POCO 是什么？为什么我决定用 C++ 重写整个网关](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | [Foundation 核心三件套：智能指针/字符串/异常](/2026/06/19/2026-06-19-poco-02-foundation-core/) | ✅ 已发布 |
+| 3 | Foundation 进阶：线程池/文件系统/日期时间 | ✅ 已发布 |
+| 4 | Net 库：Socket / TCPServer / HTTPClient | ✅ 已发布 |
+| 5 | Net 进阶：SSL / 异步 IO / Reactor 模式 | ✅ 已发布 |
+| 6 | Crypto / JWT / TLS 1.3 实战 | ✅ 已发布 |
+| 7 | Util 库：配置/日志/进程守护 | ✅ 已发布 |
+| 8 | POCO 选型决策树：什么时候用/不用 POCO | ✅ 已发布 |
+| 9 | Craton 自研 01：基于 POCO 的 RPC 框架骨架 | ✅ 已发布 |
+| 10 | Craton 自研 02：服务注册与发现 | ✅ 已发布 |
+| 11 | Craton 自研 03：分布式追踪与监控 | ✅ 已发布 |
+| 12 | Craton 自研 04：性能压测与对标 | ✅ 已发布 |
 | 13 | **本文：POCO Foundation 18 子模块全代码手册** | ✅ 已发布 |
 
 ---
@@ -2399,3 +2399,5 @@ graph TB
 g++ -std=c++17 -I/usr/local/include \
     core_smartptr.cpp -lPocoFoundation -o core_smartptr
 ```
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

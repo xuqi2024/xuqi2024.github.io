@@ -2234,32 +2234,34 @@ graph TB
 
 | 方向 | 章节 |
 |:--|:--|
-| 上一篇 ◀ | [系列总览](/2026/06/16/cpp-interview-00-series-index/) |
-| 下一篇 ▶ | [第 2 篇：const 关键字全解](/2026/06/16/cpp-interview-02-const-keyword/) |
+| 上一篇 ◀ | [系列总览](/2026/06/16/2026-06-16-cpp-interview-series-index/) |
+| 下一篇 ▶ | [第 2 篇：const 关键字全解](/2026/06/16/2026-06-16-cpp-interview-02-keywords/) |
 
 <details>
 <summary>📖 全部 16 篇目录（点击展开）</summary>
 
-0. [系列总览](/2026/06/16/cpp-interview-00-series-index/) 🆕
-1. [第 1 篇：指针 vs 引用——9 个维度一次说透](/2026/06/16/cpp-interview-01-pointers-references/) **← 当前**
-2. [第 2 篇：const 关键字全解](/2026/06/16/cpp-interview-02-const-keyword/)
-3. [第 3 篇：static 关键字全解](/2026/06/16/cpp-interview-03-static-keyword/)
-4. [第 4 篇：C/C++ 内存管理：栈、堆、静态区、常量区](/2026/06/16/cpp-interview-04-memory-management/)
-5. [第 5 篇：sizeof 运算符深度剖析](/2026/06/16/cpp-interview-05-sizeof/)
-6. [第 6 篇：C++ 字符串处理：std::string 与 C 字符串](/2026/06/16/cpp-interview-06-strings/)
-7. [第 7 篇：预处理、编译、链接全过程](/2026/06/16/cpp-interview-07-preprocessing/)
-8. [第 8 篇：宏定义 #define 进阶与陷阱](/2026/06/16/cpp-interview-08-macros/)
-9. [第 9 篇：函数重载、隐藏、覆盖（C++ 多态基石）](/2026/06/16/cpp-interview-09-overload-override/)
-10. [第 10 篇：面向对象三大特性：封装、继承、多态](/2026/06/16/cpp-interview-10-oop-three-pillars/)
-11. [第 11 篇：构造函数、析构函数、拷贝控制](/2026/06/16/cpp-interview-11-constructors/)
-12. [第 12 篇：智能指针：unique_ptr、shared_ptr、weak_ptr](/2026/06/16/cpp-interview-12-smart-pointers/)
-13. [第 13 篇：STL 容器与算法：vector、map、unordered_map](/2026/06/16/cpp-interview-13-stl/)
-14. [第 14 篇：模板元编程入门：函数模板、类模板](/2026/06/16/cpp-interview-14-templates/)
-15. [第 15 篇：现代 C++ 新特性：auto、lambda、右值引用](/2026/06/16/cpp-interview-15-modern-cpp/)
-16. [第 16 篇：C++ 综合面试题精选与解析](/2026/06/16/cpp-interview-16-comprehensive/)
+0. [系列总览](/2026/06/16/2026-06-16-cpp-interview-series-index/) 🆕
+1. [第 1 篇：指针 vs 引用——9 个维度一次说透](/2026/06/16/2026-06-16-cpp-interview-01-pointers-references/) **← 当前**
+2. [第 2 篇：const 关键字全解](/2026/06/16/2026-06-16-cpp-interview-02-keywords/)
+3. [第 3 篇：static 关键字全解](/2026/06/16/2026-06-16-cpp-interview-02-keywords/)
+4. [第 4 篇：C/C++ 内存管理：栈、堆、静态区、常量区](/2026/06/16/2026-06-16-cpp-interview-09-memory-management/)
+5. 第 5 篇：sizeof 运算符深度剖析
+6. 第 6 篇：C++ 字符串处理：std::string 与 C 字符串
+7. 第 7 篇：预处理、编译、链接全过程
+8. 第 8 篇：宏定义 #define 进阶与陷阱
+9. [第 9 篇：函数重载、隐藏、覆盖（C++ 多态基石）](/2026/06/16/2026-06-16-cpp-interview-04-inheritance-polymorphism/)
+10. 第 10 篇：面向对象三大特性：封装、继承、多态
+11. 第 11 篇：构造函数、析构函数、拷贝控制
+12. [第 12 篇：智能指针：unique_ptr、shared_ptr、weak_ptr](/2026/06/16/2026-06-16-cpp-interview-10-smart-pointer-exception/)
+13. 第 13 篇：STL 容器与算法：vector、map、unordered_map
+14. [第 14 篇：模板元编程入门：函数模板、类模板](/2026/06/16/2026-06-16-cpp-interview-05-templates/)
+15. 第 15 篇：现代 C++ 新特性：auto、lambda、右值引用
+16. 第 16 篇：C++ 综合面试题精选与解析
 
 </details>
 
 ---
 
 > **最后的话**：指针和引用是 C++ 之门的两把钥匙。一把生锈（指针，灵活但危险），一把光滑（引用，安全但受限）。**掌握它们，才算真正踏入 C++ 的世界。**
+
+旧目录中保留了原计划的章名，已发布的篇目可从[系列索引](/2026/06/16/2026-06-16-cpp-interview-series-index/)进入。

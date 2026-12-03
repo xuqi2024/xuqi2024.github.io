@@ -23,16 +23,16 @@ series: poco-craton
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [第 1 篇：POCO 是什么？为什么嵌入式选它](/2026/06/18/poco-01-intro/) | ✅ 已发布 |
-| 2 | [第 2 篇：内存管理——POCO 内存池与智能指针](/2026/06/19/poco-02-memory/) | ✅ 已发布 |
-| 3 | [第 3 篇：线程与同步——Thread/Mutex/Event](/2026/06/20/poco-03-threading/) | ✅ 已发布 |
-| 4 | [第 4 篇：网络编程——TCPServer/HTTP 入门](/2026/06/21/poco-04-network/) | ✅ 已发布 |
-| 5 | [第 5 篇：日志系统——Logger/FileChannel 实战](/2026/06/22/poco-05-logging/) | ✅ 已发布 |
+| 1 | [第 1 篇：POCO 是什么？为什么嵌入式选它](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | 第 2 篇：内存管理——POCO 内存池与智能指针 | ✅ 已发布 |
+| 3 | [第 3 篇：线程与同步——Thread/Mutex/Event](/2026/06/21/2026-06-21-poco-04-threading/) | ✅ 已发布 |
+| 4 | 第 4 篇：网络编程——TCPServer/HTTP 入门 | ✅ 已发布 |
+| 5 | [第 5 篇：日志系统——Logger/FileChannel 实战](/2026/06/20/2026-06-20-poco-03-logging/) | ✅ 已发布 |
 | 6 | **本文：文件系统——File/Path/Glob/内存映射/嵌入式 IO** | ✅ 已发布 |
-| 7 | [第 7 篇：进程与 IPC——Process/Pipe/SharedMemory](/2026/06/24/poco-07-process/) | 🔜 计划中 |
-| 8 | [第 8 篇：配置与数据——IniFile/JSON/XML](/2026/06/25/poco-08-config/) | 🔜 计划中 |
-| 9 | [第 9 篇：POCO vs Boost/folly/llvm-libc++ 横向对比](/2026/06/26/poco-09-comparison/) | 🔜 计划中 |
-| 10 | [第 10 篇：自研 Craton——基于 POCO 思想的轻量替代](/2026/06/27/poco-10-craton/) | 🔜 计划中 |
+| 7 | [第 7 篇：进程与 IPC——Process/Pipe/SharedMemory](/2026/06/24/2026-06-24-poco-07-process-shm-net/) | 🔜 计划中 |
+| 8 | 第 8 篇：配置与数据——IniFile/JSON/XML | 🔜 计划中 |
+| 9 | 第 9 篇：POCO vs Boost/folly/llvm-libc++ 横向对比 | 🔜 计划中 |
+| 10 | 第 10 篇：自研 Craton——基于 POCO 思想的轻量替代 | 🔜 计划中 |
 
 ---
 
@@ -2070,17 +2070,19 @@ int main() {
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [第 1 篇：POCO 是什么？为什么嵌入式选它](/2026/06/18/poco-01-intro/) | ✅ 已发布 |
-| 2 | [第 2 篇：内存管理——POCO 内存池与智能指针](/2026/06/19/poco-02-memory/) | ✅ 已发布 |
-| 3 | [第 3 篇：线程与同步——Thread/Mutex/Event](/2026/06/20/poco-03-threading/) | ✅ 已发布 |
-| 4 | [第 4 篇：网络编程——TCPServer/HTTP 入门](/2026/06/21/poco-04-network/) | ✅ 已发布 |
-| 5 | [第 5 篇：日志系统——Logger/FileChannel 实战](/2026/06/22/poco-05-logging/) | ✅ 已发布 |
+| 1 | [第 1 篇：POCO 是什么？为什么嵌入式选它](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | 第 2 篇：内存管理——POCO 内存池与智能指针 | ✅ 已发布 |
+| 3 | [第 3 篇：线程与同步——Thread/Mutex/Event](/2026/06/21/2026-06-21-poco-04-threading/) | ✅ 已发布 |
+| 4 | 第 4 篇：网络编程——TCPServer/HTTP 入门 | ✅ 已发布 |
+| 5 | [第 5 篇：日志系统——Logger/FileChannel 实战](/2026/06/20/2026-06-20-poco-03-logging/) | ✅ 已发布 |
 | 6 | **本文：文件系统——File/Path/Glob/内存映射/嵌入式 IO** | ✅ 已发布 |
-| 7 | [第 7 篇：进程与 IPC——Process/Pipe/SharedMemory](/2026/06/24/poco-07-process/) | 🔜 计划中 |
-| 8 | [第 8 篇：配置与数据——IniFile/JSON/XML](/2026/06/25/poco-08-config/) | 🔜 计划中 |
-| 9 | [第 9 篇：POCO vs Boost/folly/llvm-libc++ 横向对比](/2026/06/26/poco-09-comparison/) | 🔜 计划中 |
-| 10 | [第 10 篇：自研 Craton——基于 POCO 思想的轻量替代](/2026/06/27/poco-10-craton/) | 🔜 计划中 |
+| 7 | [第 7 篇：进程与 IPC——Process/Pipe/SharedMemory](/2026/06/24/2026-06-24-poco-07-process-shm-net/) | 🔜 计划中 |
+| 8 | 第 8 篇：配置与数据——IniFile/JSON/XML | 🔜 计划中 |
+| 9 | 第 9 篇：POCO vs Boost/folly/llvm-libc++ 横向对比 | 🔜 计划中 |
+| 10 | 第 10 篇：自研 Craton——基于 POCO 思想的轻量替代 | 🔜 计划中 |
 
 ---
 
 > **结尾金句**：在 C++ 的文件操作史上，**POCO 是桥梁**——它从 `fopen` 的蛮荒时代，**一肩扛起**了 C++ 标准库尚未到位时 **10 年的工业级文件操作需求**。即使在 C++20 的今天，**嵌入式这片沼泽地**，POCO 仍然是**最稳的那块跳板**。文件操作的本质是 **RAII 句柄 + 跨平台路径 + 零拷贝 mmap + 错误即异常**——POCO 在 2005 年就把它做对了，这是工程美学的胜利。
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

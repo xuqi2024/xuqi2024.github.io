@@ -2546,19 +2546,20 @@ mindmap
 
 | 篇数 | 标题 | 链接 |
 |------|------|------|
-| 第 1 篇 | 关键字、命名空间、引用与指针 | [查看](/2026/06/16/cpp-interview-01/) |
-| 第 2 篇 | `const` / `static` / `volatile` / `extern` 详解 | [查看](/2026/06/16/cpp-interview-02/) |
-| 第 3 篇 | C++ 四大类型转换：`static_cast` / `dynamic_cast` / `const_cast` / `reinterpret_cast` | [查看](/2026/06/16/cpp-interview-03/) |
-| 第 4 篇 | 面向对象：封装、继承、多态、虚函数 | [查看](/2026/06/16/cpp-interview-04/) |
-| 第 5 篇 | C++ 内存管理：栈、堆、RAII、智能指针 | [查看](/2026/06/16/cpp-interview-05/) |
-| 第 6 篇 | 模板与泛型编程：函数模板、类模板、SFINAE | [查看](/2026/06/16/cpp-interview-06/) |
-| 第 7 篇 | STL 顺序容器：vector / list / deque | [查看](/2026/06/16/cpp-interview-07-stl-sequential-containers/) |
-| 第 8 篇 | STL 关联容器与无序容器：map / set / unordered_map | [查看](/2026/06/16/cpp-interview-08/) |
-| 第 9 篇 | C++ 11/14/17/20 新特性：lambda、右值引用、auto | [查看](/2026/06/16/cpp-interview-09/) |
-| 第 10 篇 | 多线程编程：thread / mutex / condition_variable / atomic | [查看](/2026/06/16/cpp-interview-10/) |
-| 第 11 篇 | C++ 网络编程：socket / IO 多路复用 / Reactor | [查看](/2026/06/16/cpp-interview-11/) |
-| 第 12 篇 | C++ 编译与链接：预处理、编译、汇编、链接 | [查看](/2026/06/16/cpp-interview-12/) |
-| 第 13 篇 | 操作系统：进程、线程、内存管理、调度 | [查看](/2026/06/16/cpp-interview-13/) |
-| 第 14 篇 | 计算机网络：TCP/IP、HTTP、HTTPS、DNS | [查看](/2026/06/16/cpp-interview-14/) |
+| 第 1 篇 | 关键字、命名空间、引用与指针 | 原目录条目 |
+| 第 2 篇 | `const` / `static` / `volatile` / `extern` 详解 | 原目录条目 |
+| 第 3 篇 | C++ 四大类型转换：`static_cast` / `dynamic_cast` / `const_cast` / `reinterpret_cast` | 原目录条目 |
+| 第 4 篇 | 面向对象：封装、继承、多态、虚函数 | 原目录条目 |
+| 第 5 篇 | C++ 内存管理：栈、堆、RAII、智能指针 | 原目录条目 |
+| 第 6 篇 | 模板与泛型编程：函数模板、类模板、SFINAE | 原目录条目 |
+| 第 7 篇 | STL 顺序容器：vector / list / deque | [查看](/2026/06/16/2026-06-16-cpp-interview-07-stl-sequential-containers/) |
+| 第 8 篇 | STL 关联容器与无序容器：map / set / unordered_map | 原目录条目 |
+| 第 9 篇 | C++ 11/14/17/20 新特性：lambda、右值引用、auto | 原目录条目 |
+| 第 10 篇 | 多线程编程：thread / mutex / condition_variable / atomic | 原目录条目 |
+| 第 11 篇 | C++ 网络编程：socket / IO 多路复用 / Reactor | 原目录条目 |
+| 第 12 篇 | C++ 编译与链接：预处理、编译、汇编、链接 | 原目录条目 |
+| 第 13 篇 | 操作系统：进程、线程、内存管理、调度 | 原目录条目 |
+| 第 14 篇 | 计算机网络：TCP/IP、HTTP、HTTPS、DNS | 原目录条目 |
 | **第 15 篇** | **数据结构与算法：排序、查找、树、动态规划全解** | **本文** |
-| 第 16 篇 | 系统设计：缓存、消息队列、分布式一致性 | [查看](/2026/06/16/cpp-interview-16/) |
+| 第 16 篇 | 系统设计：缓存、消息队列、分布式一致性 | 原目录条目 |
+旧目录中保留了原计划的章名，已发布的篇目可从[系列索引](/2026/06/16/2026-06-16-cpp-interview-series-index/)进入。

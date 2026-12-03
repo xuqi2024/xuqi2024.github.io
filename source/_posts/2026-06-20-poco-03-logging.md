@@ -22,9 +22,9 @@ series: poco-craton
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [第 1 篇：POCO 编译 + 第一个 Net 程序](/2026/06/01/poco-01-build-and-hello/) | ✅ 已发布 |
-| 2 | [第 2 篇：POCO 内存管理——Pool、AutoPtr 与智能指针](/2026/06/10/poco-02-memory/) | ✅ 已发布 |
-| 3 | [本文：POCO 日志系统——企业级 Logger 体系精讲](/2026/06/20/poco-03-logging/) | ✅ 本文 |
+| 1 | 第 1 篇：POCO 编译 + 第一个 Net 程序 | ✅ 已发布 |
+| 2 | 第 2 篇：POCO 内存管理——Pool、AutoPtr 与智能指针 | ✅ 已发布 |
+| 3 | [本文：POCO 日志系统——企业级 Logger 体系精讲](/2026/06/20/2026-06-20-poco-03-logging/) | ✅ 本文 |
 | 4 | 第 4 篇：POCO Net——TCPServer / HTTPServer 架构 | 🔜 计划中 |
 | 5 | 第 5 篇：POCO NetSSL——TLS 握手与证书校验 | 🔜 计划中 |
 | 6 | 第 6 篇：POCO Crypto——AES/RSA 在车机网关的实战 | 🔜 计划中 |
@@ -2004,4 +2004,6 @@ std::string getPriorityName(int prio);
 
 **字数统计**：本文约 12,000 字，覆盖 7 大主题、6+ Mermaid 架构图、30+ 代码块、10+ 性能/功能对比表。
 
-**下一篇预告**：[第 4 篇：POCO Net——TCPServer / HTTPServer 架构深度解析](/2026/07/01/poco-04-net-tcpserver/)：用 200 行 C++ 复现一个生产级 HTTP Server，理解 Reactor 模式、连接池、SSL 握手的全链路。
+**下一篇预告**：第 4 篇：POCO Net——TCPServer / HTTPServer 架构深度解析：用 200 行 C++ 复现一个生产级 HTTP Server，理解 Reactor 模式、连接池、SSL 握手的全链路。
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

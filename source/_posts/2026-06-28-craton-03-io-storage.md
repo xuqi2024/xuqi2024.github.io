@@ -23,11 +23,11 @@ series: poco-craton
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [开篇：为什么我们要造一个轮子](/2026/06/24/poco-craton-00-why/) | ✅ 已发布 |
-| 2 | [POCO 源码导读：Net、Util、Foundation 三层架构](/2026/06/25/poco-craton-00-poco-arch/) | ✅ 已发布 |
-| 3 | [Craton 01 设计篇：API 设计原则、命名空间、模块划分](/2026/06/26/craton-01-design/) | ✅ 已发布 |
-| 4 | [Craton 02 内核实现：内存、字符串、时间、线程](/2026/06/27/craton-02-core-impl/) | ✅ 已发布 |
-| 5 | **[本文：Craton IO 与存储：文件、KV、嵌入式持久化](/2026/06/28/craton-03-io-storage/)** | ✅ 已发布 |
+| 1 | 开篇：为什么我们要造一个轮子 | ✅ 已发布 |
+| 2 | POCO 源码导读：Net、Util、Foundation 三层架构 | ✅ 已发布 |
+| 3 | [Craton 01 设计篇：API 设计原则、命名空间、模块划分](/2026/06/26/2026-06-26-craton-01-design/) | ✅ 已发布 |
+| 4 | [Craton 02 内核实现：内存、字符串、时间、线程](/2026/06/27/2026-06-27-craton-02-core-impl/) | ✅ 已发布 |
+| 5 | **[本文：Craton IO 与存储：文件、KV、嵌入式持久化](/2026/06/28/2026-06-28-craton-03-io-storage/)** | ✅ 已发布 |
 | 6 | Craton 04 网络：Socket、TCP、UDP、HttpClient | 🔜 计划中 |
 | 7 | Craton 05 并发：ThreadPool、Actor、Channel | 🔜 计划中 |
 | 8 | Craton 06 日志与监控：AsyncLogger、Metrics | 🔜 计划中 |
@@ -2734,11 +2734,11 @@ Craton 04 网络篇将基于本文的 `KvStore` 做 HTTP cookie 持久化、Crat
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [开篇：为什么我们要造一个轮子](/2026/06/24/poco-craton-00-why/) | ✅ 已发布 |
-| 2 | [POCO 源码导读：Net、Util、Foundation 三层架构](/2026/06/25/poco-craton-00-poco-arch/) | ✅ 已发布 |
-| 3 | [Craton 01 设计篇：API 设计原则、命名空间、模块划分](/2026/06/26/craton-01-design/) | ✅ 已发布 |
-| 4 | [Craton 02 内核实现：内存、字符串、时间、线程](/2026/06/27/craton-02-core-impl/) | ✅ 已发布 |
-| 5 | **[本文：Craton IO 与存储：文件、KV、嵌入式持久化](/2026/06/28/craton-03-io-storage/)** | ✅ 已发布 |
+| 1 | 开篇：为什么我们要造一个轮子 | ✅ 已发布 |
+| 2 | POCO 源码导读：Net、Util、Foundation 三层架构 | ✅ 已发布 |
+| 3 | [Craton 01 设计篇：API 设计原则、命名空间、模块划分](/2026/06/26/2026-06-26-craton-01-design/) | ✅ 已发布 |
+| 4 | [Craton 02 内核实现：内存、字符串、时间、线程](/2026/06/27/2026-06-27-craton-02-core-impl/) | ✅ 已发布 |
+| 5 | **[本文：Craton IO 与存储：文件、KV、嵌入式持久化](/2026/06/28/2026-06-28-craton-03-io-storage/)** | ✅ 已发布 |
 | 6 | Craton 04 网络：Socket、TCP、UDP、HttpClient | 🔜 计划中 |
 | 7 | Craton 05 并发：ThreadPool、Actor、Channel | 🔜 计划中 |
 | 8 | Craton 06 日志与监控：AsyncLogger、Metrics | 🔜 计划中 |
@@ -2817,3 +2817,5 @@ Craton 04 网络篇将基于本文的 `KvStore` 做 HTTP cookie 持久化、Crat
 ---
 
 *本文配套代码：[github.com/xuqi2024/craton](https://github.com/xuqi2024/craton) `src/io/`、`src/storage/`、`src/platform/` 目录。*
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

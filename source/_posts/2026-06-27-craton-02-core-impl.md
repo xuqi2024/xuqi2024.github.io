@@ -26,15 +26,15 @@ series: poco-craton
 
 | # | 文章 | 状态 | 关键产出 |
 |:--|:--|:--|:--|
-| 1 | [第 1 篇：POCO 是什么——凭什么工业圈用了 20 年](/2026/06/18/poco-01-overview/) | ✅ 已发布 | POCO 架构总览 |
-| 2 | [第 2 篇：Foundation 核心——内存、字符串、线程、文件系统](/2026/06/19/poco-02-foundation-core/) | ✅ 已发布 | 5 大组件源码 |
-| 3 | [第 3 篇：POCO 日志系统——企业级 Logger 体系精讲](/2026/06/20/poco-03-logging/) | ✅ 已发布 | Logger + Channel |
-| 4 | [第 4 篇：POCO 线程——ThreadPool / ActiveRecord / Timer 体系](/2026/06/21/poco-04-threading/) | ✅ 已发布 | 并发模型 |
-| 5 | [第 5 篇：POCO 时间与定时器——Timestamp/Clock/定时任务](/2026/06/22/poco-05-time-timers/) | ✅ 已发布 | 时间 API |
-| 6 | [第 6 篇：POCO 文件系统——Path/File/DirectoryIterator](/2026/06/23/poco-06-filesystem/) | ✅ 已发布 | 文件抽象 |
-| 7 | [第 7 篇：POCO 进程与共享内存——Process/IPC 实战](/2026/06/24/poco-07-process-shm-net/) | ✅ 已发布 | IPC 模型 |
-| 8 | [第 8 篇：POCO 嵌入式实战——Linux/QNX/Android 交叉编译与裁剪](/2026/06/25/poco-08-embedded-cross-compile/) | ✅ 已发布 | 3 套 toolchain |
-| 9 | [第 9 篇：Craton 诞生记——设计哲学与架构总览](/2026/06/26/craton-01-design/) | ✅ 已发布 | 设计原则 |
+| 1 | [第 1 篇：POCO 是什么——凭什么工业圈用了 20 年](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 | POCO 架构总览 |
+| 2 | [第 2 篇：Foundation 核心——内存、字符串、线程、文件系统](/2026/06/19/2026-06-19-poco-02-foundation-core/) | ✅ 已发布 | 5 大组件源码 |
+| 3 | [第 3 篇：POCO 日志系统——企业级 Logger 体系精讲](/2026/06/20/2026-06-20-poco-03-logging/) | ✅ 已发布 | Logger + Channel |
+| 4 | [第 4 篇：POCO 线程——ThreadPool / ActiveRecord / Timer 体系](/2026/06/21/2026-06-21-poco-04-threading/) | ✅ 已发布 | 并发模型 |
+| 5 | [第 5 篇：POCO 时间与定时器——Timestamp/Clock/定时任务](/2026/06/22/2026-06-22-poco-05-time-timers/) | ✅ 已发布 | 时间 API |
+| 6 | [第 6 篇：POCO 文件系统——Path/File/DirectoryIterator](/2026/06/23/2026-06-23-poco-06-filesystem/) | ✅ 已发布 | 文件抽象 |
+| 7 | [第 7 篇：POCO 进程与共享内存——Process/IPC 实战](/2026/06/24/2026-06-24-poco-07-process-shm-net/) | ✅ 已发布 | IPC 模型 |
+| 8 | [第 8 篇：POCO 嵌入式实战——Linux/QNX/Android 交叉编译与裁剪](/2026/06/25/2026-06-25-poco-08-embedded-cross-compile/) | ✅ 已发布 | 3 套 toolchain |
+| 9 | [第 9 篇：Craton 诞生记——设计哲学与架构总览](/2026/06/26/2026-06-26-craton-01-design/) | ✅ 已发布 | 设计原则 |
 | 10 | **本文：Craton 核心实现——类型、日志、线程、时间** | ✅ 已发布 | **2200 行可编译代码** |
 | 11 | 第 11 篇：Craton 网络层——Socket/HTTP/WebSocket 实战 | 🔜 计划中 | 异步 I/O |
 | 12 | 第 12 篇：Craton 终章——vs POCO 全面对比 + 未来路线 | 🔜 计划中 | 选型指南 |
@@ -43,7 +43,7 @@ series: poco-craton
 
 ## 前言：理论讲完了，来看代码
 
-上一讲 ([第 9 篇：Craton 诞生记](/2026/06/26/craton-01-design/)) 我们谈了 Craton 的**设计哲学**：C++17、零依赖、可裁剪、跨三平台。但设计的纸面分析和工程实现之间，**隔着一道「细节的鸿沟」**——你会在 `Mutex` 锁里遇到 `std::lock_guard` 的死锁，在 `Logger` 里遇到 stdout 的 line-buffered 性能塌方，在 `Timestamp` 里遇到 QNX 的 `ClockCycles()` 不是 time_t。
+上一讲 ([第 9 篇：Craton 诞生记](/2026/06/26/2026-06-26-craton-01-design/)) 我们谈了 Craton 的**设计哲学**：C++17、零依赖、可裁剪、跨三平台。但设计的纸面分析和工程实现之间，**隔着一道「细节的鸿沟」**——你会在 `Mutex` 锁里遇到 `std::lock_guard` 的死锁，在 `Logger` 里遇到 stdout 的 line-buffered 性能塌方，在 `Timestamp` 里遇到 QNX 的 `ClockCycles()` 不是 time_t。
 
 > **本文目标**：把 Craton 的 4 大核心模块（types / log / os / time）的**完整可编译实现**摊在台面上。每行代码都跑过、每个 API 都有测试、每个平台都验过。
 

@@ -534,9 +534,9 @@ print(f"Pipeline: {len(results)} items in {time.perf_counter() - start:.2f}s")
 9. [（九）描述符协议](/2026/04/23/2026-04-26-python-09-descriptors/)
 10. [（十）元类](/2026/04/23/2026-04-26-python-10-metaclasses/)
 11. [（十一）Protocol与结构化类型](/2026/04/23/2026-04-26-python-11-protocol-typing/)
-12. [（十二）异常链与日志](/2026/04/23/2026-04-27-python-12-exceptions-logging/)
-13. [（十三）缓存艺术](/2026/04/23/2026-04-27-python-13-caching/)
-14. [（十四）组合模式实战](/2026/04/23/2026-04-27-python-14-composite-ai-agent/)
+12. （十二）异常链与日志
+13. （十三）缓存艺术
+14. （十四）组合模式实战
 
 </details>
 
@@ -591,3 +591,5 @@ print(f"Pipeline: {len(results)} items in {time.perf_counter() - start:.2f}s")
 - 选 **multiprocessing.Manager / Queue**：需要跨进程共享数据
 - 选 **subprocess**：启动独立可执行程序
 - 不推荐 **裸线程 + 全局锁**：尽量用高层抽象（Queue / Lock 上下文管理器）
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

@@ -23,12 +23,12 @@ series: poco-craton
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [第 1 篇：POCO 是什么？凭啥值 10K star？](/2026/06/18/poco-01-intro/) | ✅ 已发布 |
-| 2 | [第 2 篇：搭建 POCO 开发环境（Linux/Windows/macOS/QNX）](/2026/06/19/poco-02-env-setup/) | ✅ 已发布 |
-| 3 | [第 3 篇：基础类型与智能指针（Poco::Any / AutoPtr / SharedPtr）](/2026/06/20/poco-03-types-and-pointers/) | ✅ 已发布 |
-| 4 | [第 4 篇：字符串与格式化（UTF-8/UTF-16/正则/数字解析）](/2026/06/21/poco-04-string-and-format/) | ✅ 已发布 |
-| 5 | [第 5 篇：文件系统与目录遍历（Path/File/Directory/Walk）](/2026/06/22/poco-05-filesystem/) | ✅ 已发布 |
-| 6 | [第 6 篇：日志、配置、事件、加密、压缩——日常工具 5 件套](/2026/06/23/poco-06-utility-5-in-1/) | ✅ 已发布 |
+| 1 | [第 1 篇：POCO 是什么？凭啥值 10K star？](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | 第 2 篇：搭建 POCO 开发环境（Linux/Windows/macOS/QNX） | ✅ 已发布 |
+| 3 | 第 3 篇：基础类型与智能指针（Poco::Any / AutoPtr / SharedPtr） | ✅ 已发布 |
+| 4 | 第 4 篇：字符串与格式化（UTF-8/UTF-16/正则/数字解析） | ✅ 已发布 |
+| 5 | [第 5 篇：文件系统与目录遍历（Path/File/Directory/Walk）](/2026/06/23/2026-06-23-poco-06-filesystem/) | ✅ 已发布 |
+| 6 | 第 6 篇：日志、配置、事件、加密、压缩——日常工具 5 件套 | ✅ 已发布 |
 | 7 | **本文：进程、共享内存、网络——POCO 嵌入式 IPC 完整方案** | ✅ 已发布 |
 | 8 | 第 8 篇：HTTP 客户端/服务端：基于 Net::HTTPServer 实现车机 OTA | 🔜 计划中 |
 | 9 | 第 9 篇：多线程与线程池：ThreadPool / Task / ActiveMethod | 🔜 计划中 |
@@ -2675,3 +2675,5 @@ graph TD
 ---
 
 *本文为 POCO 实战系列第 7 篇。所有代码基于 POCO 1.15+ 编写、Linux 5.10+ 验证。QNX / Windows 路径已注释说明。完整可运行代码见作者 GitHub 仓库。*
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

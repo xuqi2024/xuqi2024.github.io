@@ -23,18 +23,18 @@ series: poco-craton
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [开篇：为什么选 POCO？](/2026/05/28/poco-01-why-poco/) | ✅ 已发布 |
-| 2 | [基础类型与字符串处理](/2026/06/02/poco-02-basics-strings/) | ✅ 已发布 |
-| 3 | [智能指针与内存管理](/2026/06/06/poco-03-smart-ptrs-memory/) | ✅ 已发布 |
-| 4 | [线程与同步原语](/2026/06/10/poco-04-threading-sync/) | ✅ 已发布 |
+| 1 | [开篇：为什么选 POCO？](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | 基础类型与字符串处理 | ✅ 已发布 |
+| 3 | 智能指针与内存管理 | ✅ 已发布 |
+| 4 | [线程与同步原语](/2026/06/21/2026-06-21-poco-04-threading/) | ✅ 已发布 |
 | 5 | **本文：时间与定时器** | ✅ 已发布 |
-| 6 | [网络编程：Socket 与 HTTP 客户端](/2026/06/26/poco-06-network-http/) | 🔜 计划中 |
-| 7 | [文件系统与 Path](/2026/07/01/poco-07-filesystem-path/) | 🔜 计划中 |
-| 8 | [日志系统：Logger 与 Channel](/2026/07/05/poco-08-logging/) | 🔜 计划中 |
-| 9 | [进程与进程间通信（IPC）](/2026/07/10/poco-09-process-ipc/) | 🔜 计划中 |
-| 10 | [Net 框架：Server / Client / Reactor](/2026/07/15/poco-10-net-reactor/) | 🔜 计划中 |
-| 11 | [ActiveRecord + Data 框架实战](/2026/07/20/poco-11-data-orm/) | 🔜 计划中 |
-| 12 | [总结：POCO vs Boost vs Qt vs 自研 Craton](/2026/07/25/poco-12-summary/) | 🔜 计划中 |
+| 6 | 网络编程：Socket 与 HTTP 客户端 | 🔜 计划中 |
+| 7 | [文件系统与 Path](/2026/06/23/2026-06-23-poco-06-filesystem/) | 🔜 计划中 |
+| 8 | [日志系统：Logger 与 Channel](/2026/06/20/2026-06-20-poco-03-logging/) | 🔜 计划中 |
+| 9 | [进程与进程间通信（IPC）](/2026/06/24/2026-06-24-poco-07-process-shm-net/) | 🔜 计划中 |
+| 10 | Net 框架：Server / Client / Reactor | 🔜 计划中 |
+| 11 | ActiveRecord + Data 框架实战 | 🔜 计划中 |
+| 12 | 总结：POCO vs Boost vs Qt vs 自研 Craton | 🔜 计划中 |
 
 ---
 
@@ -2020,19 +2020,21 @@ graph TB
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [开篇：为什么选 POCO？](/2026/05/28/poco-01-why-poco/) | ✅ 已发布 |
-| 2 | [基础类型与字符串处理](/2026/06/02/poco-02-basics-strings/) | ✅ 已发布 |
-| 3 | [智能指针与内存管理](/2026/06/06/poco-03-smart-ptrs-memory/) | ✅ 已发布 |
-| 4 | [线程与同步原语](/2026/06/10/poco-04-threading-sync/) | ✅ 已发布 |
+| 1 | [开篇：为什么选 POCO？](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | 基础类型与字符串处理 | ✅ 已发布 |
+| 3 | 智能指针与内存管理 | ✅ 已发布 |
+| 4 | [线程与同步原语](/2026/06/21/2026-06-21-poco-04-threading/) | ✅ 已发布 |
 | 5 | **本文：时间与定时器** | ✅ 已发布 |
-| 6 | [网络编程：Socket 与 HTTP 客户端](/2026/06/26/poco-06-network-http/) | 🔜 计划中 |
-| 7 | [文件系统与 Path](/2026/07/01/poco-07-filesystem-path/) | 🔜 计划中 |
-| 8 | [日志系统：Logger 与 Channel](/2026/07/05/poco-08-logging/) | 🔜 计划中 |
-| 9 | [进程与进程间通信（IPC）](/2026/07/10/poco-09-process-ipc/) | 🔜 计划中 |
-| 10 | [Net 框架：Server / Client / Reactor](/2026/07/15/poco-10-net-reactor/) | 🔜 计划中 |
-| 11 | [ActiveRecord + Data 框架实战](/2026/07/20/poco-11-data-orm/) | 🔜 计划中 |
-| 12 | [总结：POCO vs Boost vs Qt vs 自研 Craton](/2026/07/25/poco-12-summary/) | 🔜 计划中 |
+| 6 | 网络编程：Socket 与 HTTP 客户端 | 🔜 计划中 |
+| 7 | [文件系统与 Path](/2026/06/23/2026-06-23-poco-06-filesystem/) | 🔜 计划中 |
+| 8 | [日志系统：Logger 与 Channel](/2026/06/20/2026-06-20-poco-03-logging/) | 🔜 计划中 |
+| 9 | [进程与进程间通信（IPC）](/2026/06/24/2026-06-24-poco-07-process-shm-net/) | 🔜 计划中 |
+| 10 | Net 框架：Server / Client / Reactor | 🔜 计划中 |
+| 11 | ActiveRecord + Data 框架实战 | 🔜 计划中 |
+| 12 | 总结：POCO vs Boost vs Qt vs 自研 Craton | 🔜 计划中 |
 
 ---
 
 > **时间，是程序员的相对论。掌握它，你就掌握了分布式世界的同步器。**
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

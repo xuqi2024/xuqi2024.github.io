@@ -28,14 +28,14 @@ series: more-effective-cpp
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/more-effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [基础议题](/2026/06/18/more-effective-cpp-01-basics/) | ✅ 已发布 |
-| 2 | [操作符](/2026/06/18/more-effective-cpp-02-operators/) | ✅ 已发布 |
-| 3 | [异常（上）](/2026/06/18/more-effective-cpp-03-exceptions-part1/) | ✅ 已发布 |
-| 4 | [异常（下）](/2026/06/18/more-effective-cpp-04-exceptions-part2/) | ✅ 已发布 |
-| 5 | [效率（上）](/2026/06/18/more-effective-cpp-05-efficiency-part1/) | ✅ 已发布 |
-| 6 | [效率（下）](/2026/06/18/more-effective-cpp-06-efficiency-part2/) | ✅ 已发布 |
-| 7 | [本文：技术](/2026/06/18/more-effective-cpp-07-techniques/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-more-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [基础议题](/2026/06/19/2026-06-18-more-effective-cpp-01-basics/) | ✅ 已发布 |
+| 2 | [操作符](/2026/06/19/2026-06-18-more-effective-cpp-02-operators/) | ✅ 已发布 |
+| 3 | [异常（上）](/2026/06/19/2026-06-18-more-effective-cpp-03-exceptions-part1/) | ✅ 已发布 |
+| 4 | [异常（下）](/2026/06/19/2026-06-18-more-effective-cpp-04-exceptions-part2/) | ✅ 已发布 |
+| 5 | [效率（上）](/2026/06/19/2026-06-18-more-effective-cpp-05-efficiency-part1/) | ✅ 已发布 |
+| 6 | [效率（下）](/2026/06/19/2026-06-18-more-effective-cpp-06-efficiency-part2/) | ✅ 已发布 |
+| 7 | [本文：技术](/2026/06/19/2026-06-18-more-effective-cpp-07-techniques/) | ✅ 已发布 |
 | 8 | 杂项 + 总结：未来时态、标准库、命名空间 | 🔜 计划中 |
 
 ---
@@ -1069,14 +1069,14 @@ int main() {
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/more-effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [基础议题](/2026/06/18/more-effective-cpp-01-basics/) | ✅ 已发布 |
-| 2 | [操作符](/2026/06/18/more-effective-cpp-02-operators/) | ✅ 已发布 |
-| 3 | [异常（上）](/2026/06/18/more-effective-cpp-03-exceptions-part1/) | ✅ 已发布 |
-| 4 | [异常（下）](/2026/06/18/more-effective-cpp-04-exceptions-part2/) | ✅ 已发布 |
-| 5 | [效率（上）](/2026/06/18/more-effective-cpp-05-efficiency-part1/) | ✅ 已发布 |
-| 6 | [效率（下）](/2026/06/18/more-effective-cpp-06-efficiency-part2/) | ✅ 已发布 |
-| 7 | [本文：技术](/2026/06/18/more-effective-cpp-07-techniques/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-more-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [基础议题](/2026/06/19/2026-06-18-more-effective-cpp-01-basics/) | ✅ 已发布 |
+| 2 | [操作符](/2026/06/19/2026-06-18-more-effective-cpp-02-operators/) | ✅ 已发布 |
+| 3 | [异常（上）](/2026/06/19/2026-06-18-more-effective-cpp-03-exceptions-part1/) | ✅ 已发布 |
+| 4 | [异常（下）](/2026/06/19/2026-06-18-more-effective-cpp-04-exceptions-part2/) | ✅ 已发布 |
+| 5 | [效率（上）](/2026/06/19/2026-06-18-more-effective-cpp-05-efficiency-part1/) | ✅ 已发布 |
+| 6 | [效率（下）](/2026/06/19/2026-06-18-more-effective-cpp-06-efficiency-part2/) | ✅ 已发布 |
+| 7 | [本文：技术](/2026/06/19/2026-06-18-more-effective-cpp-07-techniques/) | ✅ 已发布 |
 | 8 | 杂项 + 总结：未来时态、标准库、命名空间 | 🔜 计划中 |
 
 ---

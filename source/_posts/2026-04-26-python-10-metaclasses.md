@@ -286,9 +286,9 @@ print(f"User fields: {list(User._fields.keys())}")  # ['name', 'age']
 9. [（九）描述符协议](/2026/04/23/2026-04-26-python-09-descriptors/)
 10. [（十）元类](/2026/04/23/2026-04-26-python-10-metaclasses/) **← 当前**
 11. [（十一）Protocol与结构化类型](/2026/04/23/2026-04-26-python-11-protocol-typing/)
-12. [（十二）异常链与日志](/2026/04/23/2026-04-27-python-12-exceptions-logging/)
-13. [（十三）缓存艺术](/2026/04/23/2026-04-27-python-13-caching/)
-14. [（十四）组合模式实战](/2026/04/23/2026-04-27-python-14-composite-ai-agent/)
+12. （十二）异常链与日志
+13. （十三）缓存艺术
+14. （十四）组合模式实战
 
 </details>
 
@@ -344,3 +344,5 @@ print(f"User fields: {list(User._fields.keys())}")  # ['name', 'age']
 - 选 **元类**：框架级需求（Django ORM / SQLAlchemy / 抽象基类 ABCMeta）
 - 选 **`__set_name__`**：描述符需要知道自己绑定到哪个属性名
 - 避免 **多重继承 + 元类冲突**：metaclass 冲突错误非常难排查
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

@@ -25,17 +25,17 @@ series: poco-craton
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [第 1 篇：POCO 是什么？凭啥值 10K star？](/2026/06/18/poco-01-intro/) | ✅ 已发布 |
-| 2 | [第 2 篇：搭建 POCO 开发环境（Linux/Windows/macOS/QNX）](/2026/06/19/poco-02-env-setup/) | ✅ 已发布 |
-| 3 | [第 3 篇：基础类型与智能指针（Poco::Any / AutoPtr / SharedPtr）](/2026/06/20/poco-03-types-and-pointers/) | ✅ 已发布 |
-| 4 | [第 4 篇：字符串与格式化（UTF-8/UTF-16/正则/数字解析）](/2026/06/21/poco-04-string-and-format/) | ✅ 已发布 |
-| 5 | [第 5 篇：文件系统与目录遍历（Path/File/Directory/Walk）](/2026/06/22/poco-05-filesystem/) | ✅ 已发布 |
-| 6 | [第 6 篇：日志、配置、事件、加密、压缩——日常工具 5 件套](/2026/06/23/poco-06-utility-5-in-1/) | ✅ 已发布 |
-| 7 | [第 7 篇：进程、共享内存、网络——POCO 嵌入式 IPC 完整方案](/2026/06/24/poco-07-process-shm-net/) | ✅ 已发布 |
-| 8 | [第 8 篇：嵌入式交叉编译：QNX / Android / VxWorks 适配与 CMake 工具链](/2026/06/25/poco-08-embedded-cross-compile/) | ✅ 已发布 |
-| 9 | [第 9 篇：Craton 命名空间与 API 设计哲学：从 POCO 学到什么](/2026/06/26/craton-01-design/) | ✅ 已发布 |
-| 10 | [第 10 篇：Craton 核心实现：线程池 + 定时器 + 文件系统](/2026/06/27/craton-02-core-impl/) | ✅ 已发布 |
-| 11 | [第 11 篇：Craton 中间件：进程、内存、信号、错误处理](/2026/06/28/craton-03-process-mem-signal/) | ✅ 已发布 |
+| 1 | [第 1 篇：POCO 是什么？凭啥值 10K star？](/2026/06/18/2026-06-18-poco-01-overview/) | ✅ 已发布 |
+| 2 | 第 2 篇：搭建 POCO 开发环境（Linux/Windows/macOS/QNX） | ✅ 已发布 |
+| 3 | 第 3 篇：基础类型与智能指针（Poco::Any / AutoPtr / SharedPtr） | ✅ 已发布 |
+| 4 | 第 4 篇：字符串与格式化（UTF-8/UTF-16/正则/数字解析） | ✅ 已发布 |
+| 5 | [第 5 篇：文件系统与目录遍历（Path/File/Directory/Walk）](/2026/06/23/2026-06-23-poco-06-filesystem/) | ✅ 已发布 |
+| 6 | 第 6 篇：日志、配置、事件、加密、压缩——日常工具 5 件套 | ✅ 已发布 |
+| 7 | [第 7 篇：进程、共享内存、网络——POCO 嵌入式 IPC 完整方案](/2026/06/24/2026-06-24-poco-07-process-shm-net/) | ✅ 已发布 |
+| 8 | [第 8 篇：嵌入式交叉编译：QNX / Android / VxWorks 适配与 CMake 工具链](/2026/06/25/2026-06-25-poco-08-embedded-cross-compile/) | ✅ 已发布 |
+| 9 | [第 9 篇：Craton 命名空间与 API 设计哲学：从 POCO 学到什么](/2026/06/26/2026-06-26-craton-01-design/) | ✅ 已发布 |
+| 10 | [第 10 篇：Craton 核心实现：线程池 + 定时器 + 文件系统](/2026/06/27/2026-06-27-craton-02-core-impl/) | ✅ 已发布 |
+| 11 | 第 11 篇：Craton 中间件：进程、内存、信号、错误处理 | ✅ 已发布 |
 | 12 | **本文：第 12 篇：Craton 通信——消息、共享内存、网络（完结篇）** | ✅ 已发布 |
 
 > **系列完结提示**：从 6 月 18 日第 1 篇到 6 月 29 日第 12 篇，**12 天 12 篇文章，~3 万行实战代码**。本文是 Craton 自研系列的最后一篇——也是整段旅程的收官之作。
@@ -3657,3 +3657,5 @@ $ cmake .. && make -j8 && ./run_agent.sh
 > **我尽量做到了——但真正的"完结"是 6 个月后你回头看，发现这些代码真的帮到了你。**
 > **到那时，欢迎来 [github.com/xuqi2024/craton](https://github.com/) 提 Issue 告诉我。**
 > **我会记得你。**
+
+旧目录中，未找到对应独立页面的计划篇目保留为文字。

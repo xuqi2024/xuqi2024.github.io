@@ -2341,24 +2341,24 @@ public:
 
 | 篇目 | 主题 | 链接 |
 |------|------|------|
-| 第 1 篇 | 引用与指针：左值右值、移动语义、指针运算 | [链接](/2026/06/16/cpp-interview-01-pointers-references/) |
-| 第 2 篇 | 关键字：const / static / extern / volatile | [链接](/2026/06/16/cpp-interview-02-keywords/) |
-| 第 3 篇 | 类与对象：构造、拷贝、移动、析构 | [链接](/2026/06/16/cpp-interview-03-class-object/) |
-| 第 4 篇 | 继承与多态：vtable、虚函数、抽象类 | [链接](/2026/06/16/cpp-interview-04-inheritance-polymorphism/) |
-| 第 5 篇 | 模板与泛型：函数模板、类模板、concepts | [链接](/2026/06/16/cpp-interview-05-templates/) |
-| 第 6 篇 | 字符串与内存：const char* / char* / std::string | [链接](/2026/06/16/cpp-interview-06-string-and-memory/) |
-| 第 7 篇 | STL 顺序容器：vector / list / deque | [链接](/2026/06/16/cpp-interview-07-stl-sequential-containers/) |
-| 第 8 篇 | STL 关联容器：map / unordered_map / set | [链接](/2026/06/16/cpp-interview-08-stl-associative-containers/) |
-| 第 9 篇 | 内存管理：malloc / new / mmap / 智能指针 | [链接](/2026/06/16/cpp-interview-09-memory-management/) |
-| 第 10 篇 | 智能指针与异常：unique_ptr / shared_ptr / RAII | [链接](/2026/06/16/cpp-interview-10-smart-pointer-exception/) |
-| 第 11 篇 | 编译与链接：预处理、目标文件、动态库 | [链接](/2026/06/16/cpp-interview-11-compile-link/) |
-| 第 12 篇 | 宏、typedef、inline：类型转换的 4 种姿势 | [链接](/2026/06/16/cpp-interview-12-macro-typedef-inline/) |
-| 第 13 篇 | 进程、线程、IO 多路复用 | [链接](/2026/06/16/cpp-interview-13-process-thread-io/) |
-| 第 14 篇 | 网络协议：TCP/IP / HTTP / Socket | [链接](/2026/06/16/cpp-interview-14-network-protocols/) |
-| 第 15 篇 | 数据结构与算法：红黑树到 LRU | [链接](/2026/06/16/cpp-interview-15-algorithms/) |
-| 第 16 篇 | 设计模式 + HR 面经：单例到 Offer 谈判 | [链接](/2026/06/16/cpp-interview-16-design-pattern-hr/) |
-| 第 17 篇 | C++ 新特性：C++11/14/17/20/23 核心变化 | [链接](/2026/06/16/cpp-interview-17-new-features/) |
-| **第 18 篇（本篇）** | **线程深挖：NPTL、futex、内存模型与无锁编程** | [链接](/2026/06/16/cpp-interview-18-thread-deep-dive/) |
+| 第 1 篇 | 引用与指针：左值右值、移动语义、指针运算 | [链接](/2026/06/16/2026-06-16-cpp-interview-01-pointers-references/) |
+| 第 2 篇 | 关键字：const / static / extern / volatile | [链接](/2026/06/16/2026-06-16-cpp-interview-02-keywords/) |
+| 第 3 篇 | 类与对象：构造、拷贝、移动、析构 | [链接](/2026/06/16/2026-06-16-cpp-interview-03-class-object/) |
+| 第 4 篇 | 继承与多态：vtable、虚函数、抽象类 | [链接](/2026/06/16/2026-06-16-cpp-interview-04-inheritance-polymorphism/) |
+| 第 5 篇 | 模板与泛型：函数模板、类模板、concepts | [链接](/2026/06/16/2026-06-16-cpp-interview-05-templates/) |
+| 第 6 篇 | 字符串与内存：const char* / char* / std::string | [链接](/2026/06/16/2026-06-16-cpp-interview-06-string-and-memory/) |
+| 第 7 篇 | STL 顺序容器：vector / list / deque | [链接](/2026/06/16/2026-06-16-cpp-interview-07-stl-sequential-containers/) |
+| 第 8 篇 | STL 关联容器：map / unordered_map / set | [链接](/2026/06/16/2026-06-16-cpp-interview-08-stl-associative-containers/) |
+| 第 9 篇 | 内存管理：malloc / new / mmap / 智能指针 | [链接](/2026/06/16/2026-06-16-cpp-interview-09-memory-management/) |
+| 第 10 篇 | 智能指针与异常：unique_ptr / shared_ptr / RAII | [链接](/2026/06/16/2026-06-16-cpp-interview-10-smart-pointer-exception/) |
+| 第 11 篇 | 编译与链接：预处理、目标文件、动态库 | [链接](/2026/06/16/2026-06-16-cpp-interview-11-compile-link/) |
+| 第 12 篇 | 宏、typedef、inline：类型转换的 4 种姿势 | [链接](/2026/06/15/2026-06-16-cpp-interview-12-macro-typedef-inline/) |
+| 第 13 篇 | 进程、线程、IO 多路复用 | [相关章节](/2026/06/16/2026-06-16-cpp-interview-13-process-thread/) |
+| 第 14 篇 | 网络协议：TCP/IP / HTTP / Socket | [链接](/2026/06/16/2026-06-16-cpp-interview-14-network-protocols/) |
+| 第 15 篇 | 数据结构与算法：红黑树到 LRU | [相关章节](/2026/06/16/2026-06-16-cpp-interview-15-data-structures-algorithms/) |
+| 第 16 篇 | 设计模式 + HR 面经：单例到 Offer 谈判 | [相关章节](/2026/06/16/2026-06-16-cpp-interview-16-design-patterns-and-hr/) |
+| 第 17 篇 | C++ 新特性：C++11/14/17/20/23 核心变化 | 原目录条目 |
+| **第 18 篇（本篇）** | **线程深挖：NPTL、futex、内存模型与无锁编程** | [链接](/2026/06/16/2026-06-16-cpp-interview-18-thread-deep-dive/) |
 
 > **本篇是「C++ 面试题集锦」系列的收官篇**。从引用指针到无锁编程，18 篇文章覆盖了 C++ 面试 95% 的高频考点。读完这个系列，你应该能：
 >
@@ -2368,3 +2368,5 @@ public:
 > - **30 分钟内**和面试官对线 NPTL、futex、C++ 内存模型
 
 > **最后的建议**：线程专题是 C++ 面试的**分水岭**。90% 的候选人停在「`std::thread` + `std::mutex`」的语法层；剩下 10% 能讲清楚内存模型和无锁编程。**你想做哪个 10%？**
+
+旧目录中保留了原计划的章名，已发布的篇目可从[系列索引](/2026/06/16/2026-06-16-cpp-interview-series-index/)进入。

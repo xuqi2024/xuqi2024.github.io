@@ -27,8 +27,8 @@ series: more-effective-cpp
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/more-effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [本文：基础议题](/2026/06/18/more-effective-cpp-01-basics/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-more-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [本文：基础议题](/2026/06/19/2026-06-18-more-effective-cpp-01-basics/) | ✅ 已发布 |
 | 2 | 操作符：用户定义转换、operator= 深度思考 | 🔜 计划中 |
 | 3 | 异常（上）：异常安全 + RAII | 🔜 计划中 |
 | ... | ... | ... |
@@ -838,8 +838,8 @@ delete[] arr;
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 0 | [系列总览](/2026/06/18/more-effective-cpp-00-series-index/) | ✅ 已发布 |
-| 1 | [本文：基础议题](/2026/06/18/more-effective-cpp-01-basics/) | ✅ 已发布 |
+| 0 | [系列总览](/2026/06/18/2026-06-18-more-effective-cpp-00-series-index/) | ✅ 已发布 |
+| 1 | [本文：基础议题](/2026/06/19/2026-06-18-more-effective-cpp-01-basics/) | ✅ 已发布 |
 | 2 | 操作符：用户定义转换、operator= 深度思考 | 🔜 计划中 |
 | 3 | 异常（上）：异常安全 + RAII | 🔜 计划中 |
 | 4 | 异常（下）：异常规格、throw 列表、构造异常 | 🔜 计划中 |

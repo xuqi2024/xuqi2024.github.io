@@ -24,10 +24,10 @@ series: compiler
 
 | # | 文章 | 状态 |
 |:--|:--|:--|
-| 1 | [4 阶段全打通](/2026/06/16/compiler-01-frontend-4-phases/) | ✅ 已发布 |
-| 2 | [8 大优化 Pass 全打通](/2026/06/17/compiler-02-optimization-passes/) | ✅ 已发布 |
-| 3 | [手写 x86-64 后端](/2026/06/17/compiler-03-backend-x86-64-codegen/) | ✅ 已发布 |
-| 4 | [本文：LLVM 实战](/2026/06/17/compiler-04-llvm-real-world/) | ✅ 已发布 |
+| 1 | [4 阶段全打通](/2026/06/16/2026-06-16-compiler-01-frontend-4-phases/) | ✅ 已发布 |
+| 2 | [8 大优化 Pass 全打通](/2026/06/17/2026-06-17-compiler-02-optimization-passes/) | ✅ 已发布 |
+| 3 | [手写 x86-64 后端](/2026/06/17/2026-06-17-compiler-03-backend-x86-64-codegen/) | ✅ 已发布 |
+| 4 | [本文：LLVM 实战](/2026/06/17/2026-06-17-compiler-04-llvm-real-world/) | ✅ 已发布 |
 | 5 | JIT 编译：运行时编译与 HotSpot | 🔜 计划中 |
 
 ---
@@ -2572,10 +2572,10 @@ graph LR
 
 | # | 文章 | 状态 | 难度 |
 |:--|:--|:--|:--|
-| 1 | [4 阶段全打通](/2026/06/16/compiler-01-frontend-4-phases/) | ✅ 已发布 | ⭐⭐⭐ |
-| 2 | [8 大优化 Pass 全打通](/2026/06/17/compiler-02-optimization-passes/) | ✅ 已发布 | ⭐⭐⭐⭐ |
-| 3 | [手写 x86-64 后端](/2026/06/17/compiler-03-backend-x86-64-codegen/) | ✅ 已发布 | ⭐⭐⭐⭐ |
-| 4 | [本文：LLVM 实战](/2026/06/17/compiler-04-llvm-real-world/) | ✅ 已发布 | ⭐⭐⭐⭐⭐ |
+| 1 | [4 阶段全打通](/2026/06/16/2026-06-16-compiler-01-frontend-4-phases/) | ✅ 已发布 | ⭐⭐⭐ |
+| 2 | [8 大优化 Pass 全打通](/2026/06/17/2026-06-17-compiler-02-optimization-passes/) | ✅ 已发布 | ⭐⭐⭐⭐ |
+| 3 | [手写 x86-64 后端](/2026/06/17/2026-06-17-compiler-03-backend-x86-64-codegen/) | ✅ 已发布 | ⭐⭐⭐⭐ |
+| 4 | [本文：LLVM 实战](/2026/06/17/2026-06-17-compiler-04-llvm-real-world/) | ✅ 已发布 | ⭐⭐⭐⭐⭐ |
 | 5 | JIT 编译：运行时编译与 HotSpot | 🔜 计划中 | ⭐⭐⭐⭐⭐ |
 
 <details>
