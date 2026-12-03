@@ -1044,7 +1044,7 @@ Omnigent 有一个很有意思的细节：`TOOL_CALL` 阶段是 fail-closed 的�
 
 > for connector-native MCP tools the in-band verdict is the **only enforcement point** — the call is never re-checked server-side — so an unevaluable policy must not let the call through.
 
-翻译：**对于 MCP 原生工具，策略判决是唯一的执行点**。因为 MCP 工具是厂商 CLI 直接调用的，不经过 Omnigent 的 Python 层，所以没法"服务端再查一次"。这和我在 [microsoft/mcp-gateway 那篇](https://xuqi2024.github.io/2026/07/03/microsoft-mcp-gateway-harness-mcp/) 里写的 "MCP 是 Agent 攻击面的主要扩展点" 形成了呼应——**MCP 让你能接更多工具，代价是执法点前移到了厂商侧**。
+翻译：**对于 MCP 原生工具，策略判决是唯一的执行点**。因为 MCP 工具是厂商 CLI 直接调用的，不经过 Omnigent 的 Python 层，所以没法"服务端再查一次"。这和我在 [microsoft/mcp-gateway 那篇](https://xuqi2024.github.io/2026/07/03/2026-07-03-mcp-gateway-harness-6-mcp-component-scoped-session-deep-dive/) 里写的 "MCP 是 Agent 攻击面的主要扩展点" 形成了呼应——**MCP 让你能接更多工具，代价是执法点前移到了厂商侧**。
 
 对比 MCP Gateway 类项目（如 mcp-gateway-registry 1.1k⭐）：它们管的是"**服务器注册与路由**"，Omnigent 管的是"**调用该不该放行**"。前者是供应链问题，后者是运行时治理问题。
 

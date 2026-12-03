@@ -2637,10 +2637,10 @@ top -d 1  # CPU 占用应该 < 10% 每个 zone
    - URL: https://github.com/msft-mirror-aosp/platform.packages.services.Car/blob/android10-c2f2-release/car-lib/src/android/car/media/CarAudioManager.java
    - 关键 API: `PRIMARY_AUDIO_ZONE:62`, `setGroupVolume zoneId版本:146-176`
 
-9. **Day 11 WebRTC AEC3 实战**: https://xuqi2024.github.io/2026/10/13/audio-11-webrtc-3a/
-10. **Day 13 pyroomacoustics BF**: https://xuqi2024.github.io/2026/10/15/audio-13-pyroomacoustics/
-11. **Day 14 DeepFilterNet 降噪**: https://xuqi2024.github.io/2026/10/16/audio-14-deepfilternet/
-12. **Day 15 MeloTTS**: https://xuqi2024.github.io/2026/10/17/audio-15-melotts/
+9. **Day 11 WebRTC AEC3 实战**: https://xuqi2024.github.io/2026/10/13/2026-10-13-audio-11-webrtc-3a/
+10. **Day 13 pyroomacoustics BF**: https://xuqi2024.github.io/2026/10/15/2026-10-15-audio-13-pyroomacoustics/
+11. **Day 14 DeepFilterNet 降噪**: https://xuqi2024.github.io/2026/10/16/2026-10-16-audio-14-deepfilternet/
+12. **Day 15 MeloTTS**: https://xuqi2024.github.io/2026/10/17/2026-10-17-audio-15-melotts/
 13. **Android Audio HAL 接口**: https://source.android.com/devices/audio
 14. **AAOS CarAudio 文档**: https://source.android.com/docs/automotive/audio
 

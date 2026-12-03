@@ -25,7 +25,7 @@ description: 从 jeremylongshore/tons-of-skills-marketplace (2686⭐, MIT, 439 p
 
 但写一个 Skill 文件很简单，**"让它在不同 Harness 里以可预测的方式被加载、被验证、被调用"** 才是真正的难题。
 
-2026-08-07 我们写过一篇 `wshobson/agents` 的深度解析（[`wshobson-agents-cross-harness-plugin-marketplace-skill-component-deep-dive`](https://xuqi2024.github.io/2026/08/07/wshobson-agents-cross-harness-plugin-marketplace-skill-component-deep-dive/)），核心结论是 **"单一真相源 + 适配器矩阵"**——90 个本地插件从 Claude Code 的 Markdown 源，**编译**到 5 个 Harness 的原生格式。
+2026-08-07 我们写过一篇 `wshobson/agents` 的深度解析（[`wshobson-agents-cross-harness-plugin-marketplace-skill-component-deep-dive`](https://xuqi2024.github.io/2026/08/07/2026-08-07-wshobson-agents-cross-harness-plugin-marketplace-skill-component-deep-dive/)），核心结论是 **"单一真相源 + 适配器矩阵"**——90 个本地插件从 Claude Code 的 Markdown 源，**编译**到 5 个 Harness 的原生格式。
 
 今天这篇讲一个**截然相反的架构选择**：
 

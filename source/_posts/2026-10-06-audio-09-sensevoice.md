@@ -15,7 +15,7 @@ description: SenseVoice-Small 深度解析：架构/25055 token 多语种词表/
 
 # SenseVoice 深度实战：阿里达摩院 25055 Token 多语种 ASR
 
-承接 [Day 08「Silero VAD」](https://xuqi2024.github.io/2026/10/05/audio-08-silero-vad/) 解决了"**是不是在说话**"的问题之后，下一步就是"**你说了什么**"——但车规场景把这条路堵得死死的：
+承接 [Day 08「Silero VAD」](https://xuqi2024.github.io/2026/10/05/2026-10-05-audio-08-silero-vad/) 解决了"**是不是在说话**"的问题之后，下一步就是"**你说了什么**"——但车规场景把这条路堵得死死的：
 
 1. **100% 离线**——地下车库 / 隧道 / 偏远地区没有网，Whisper API 直接挂
 2. **多语种**——一台车卖到 50+ 国家，普通话 / 粤语 / 英语 / 日语 / 韩语全都要能识别
@@ -632,7 +632,7 @@ res = model.generate(input="5min_meeting.wav")  # ✅ 内存稳定
 
 ### 9.3 与 Day 07 sherpa-onnx KWS 的"分工"
 
-[Day 07 我们讲过 sherpa-onnx KWS](https://xuqi2024.github.io/2026/10/05/audio-07-sherpa-kws/)——sherpa-onnx 适合**极轻量 KWS（关键词唤醒）**（"嗨，小爱"等 10-20 个关键词）。**和 SenseVoice 是上下游关系**：
+[Day 07 我们讲过 sherpa-onnx KWS](https://xuqi2024.github.io/2026/10/05/2026-10-05-audio-07-sherpa-kws/)——sherpa-onnx 适合**极轻量 KWS（关键词唤醒）**（"嗨，小爱"等 10-20 个关键词）。**和 SenseVoice 是上下游关系**：
 
 ```mermaid
 flowchart LR
@@ -1004,7 +1004,7 @@ res = model.generate(input="long_audio.wav")
 
 把 SenseVoice 跑通只是车规语音交互的 1/5。完整链路还需要：
 
-1. **KWS 关键词唤醒**：用 [Day 07 sherpa-onnx KWS](https://xuqi2024.github.io/2026/10/05/audio-07-sherpa-kws/)，24 小时常驻 CPU
+1. **KWS 关键词唤醒**：用 [Day 07 sherpa-onnx KWS](https://xuqi2024.github.io/2026/10/05/2026-10-05-audio-07-sherpa-kws/)，24 小时常驻 CPU
 2. **VAD 语音活动检测**：FSMN-VAD（FunASR 自带，5MB）
 3. **ASR + SER + AED**：SenseVoice（234MB int8）
 4. **语义理解**：Qwen2.5-1.5B / Phi-3-mini / 自训小模型
@@ -1249,7 +1249,7 @@ funasr 1.5 重构了 `rich_transcription_postprocess` 的签名（GitHub commit 
 
 ### 11.3 Day 10 预告：FunASR 工具链全景
 
-下一篇 [Day 10 我们将深入 FunASR](https://xuqi2024.github.io/2026/10/07/audio-10-funasr-toolkit/)——阿里达摩院这套"工业级 ASR 全家桶"工具链。包括：
+下一篇 [Day 10 我们将深入 FunASR](https://xuqi2024.github.io/2026/10/09/2026-10-09-audio-10-funasr/)——阿里达摩院这套"工业级 ASR 全家桶"工具链。包括：
 
 - **Paraformer**（非自回归 ASR）vs SenseVoice 对比
 - **FSMN-VAD**（车规级 VAD）vs Day 06 Silero VAD 对比
@@ -1269,8 +1269,8 @@ funasr 1.5 重构了 `rich_transcription_postprocess` 的签名（GitHub commit 
 6. **原理论文**：[SCAMA: Streaming chunk-aware multihead attention for online end-to-end speech recognition](https://arxiv.org/abs/2006.01713) (阿里达摩院, 2020)
 7. **arXiv 主论文**：[SenseVoice Technical Report](https://arxiv.org/abs/2407.04051) (2024-07)
 8. **小智 AI 集成案例**：[xiaozhi-esp32-server](https://github.com/78/xiaozhi-esp32-server) 把 SenseVoice 当 LLM 工具调用
-9. **Day 07 同系列**：[sherpa-onnx KWS 深度实战](https://xuqi2024.github.io/2026/10/05/audio-07-sherpa-kws/)
-10. **Day 08 同系列**：[Silero VAD 深度实战](https://xuqi2024.github.io/2026/10/05/audio-08-silero-vad/)
+9. **Day 07 同系列**：[sherpa-onnx KWS 深度实战](https://xuqi2024.github.io/2026/10/05/2026-10-05-audio-07-sherpa-kws/)
+10. **Day 08 同系列**：[Silero VAD 深度实战](https://xuqi2024.github.io/2026/10/05/2026-10-05-audio-08-silero-vad/)
 
 ---
 

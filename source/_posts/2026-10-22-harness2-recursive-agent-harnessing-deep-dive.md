@@ -1183,10 +1183,10 @@ Harness² 的定位原文：
 
 这个领域我已经写过几篇相关作品，放在这里对照一下：
 
-- [《PenguinHarness》深度解析](https://xuqi2024.github.io/2026/09/27/penguinharness-core-architecture-harness-rsi-self-evolution-deep-dive/) —— 同样是 harness 视角的 RSI（递归自我改进），可以对照看两者的"自我改进"落点差异
-- [《Prime Agent RLM》深度解析](https://xuqi2024.github.io/2026/09/02/prime-agent-rlm-continual-harness-self-evolution-deep-dive/) —— continual harness + 持续自我进化，关注的是"跨任务学习"这条线
-- [《Exo 自进化 Harness 架构》](https://xuqi2024.github.io/2026/07/28/exo-self-evolving-harness-architecture-deep-dive/) —— 架构层面的自进化设计
-- [《AHE Agentic Harness Engineering 演进》](https://xuqi2024.github.io/2026/09/12/ahe-agentic-harness-engineering-evolution-deep-dive/) —— AHE 是 Harness² 明确引用的分解思路来源
+- [《PenguinHarness》深度解析](https://xuqi2024.github.io/2026/09/27/2026-09-27-penguinharness-core-architecture-harness-rsi-self-evolution-deep-dive/) —— 同样是 harness 视角的 RSI（递归自我改进），可以对照看两者的"自我改进"落点差异
+- [《Prime Agent RLM》深度解析](https://xuqi2024.github.io/2026/09/02/2026-09-02-prime-agent-rlm-continual-harness-self-evolution-deep-dive/) —— continual harness + 持续自我进化，关注的是"跨任务学习"这条线
+- [《Exo 自进化 Harness 架构》](https://xuqi2024.github.io/2026/07/28/2026-07-28-exo-self-evolving-harness-architecture-deep-dive/) —— 架构层面的自进化设计
+- [《AHE Agentic Harness Engineering 演进》](https://xuqi2024.github.io/2026/09/12/2026-09-12-ahe-agentic-harness-engineering-evolution-deep-dive/) —— AHE 是 Harness² 明确引用的分解思路来源
 
 **Harness² 的独特位置是：它是唯一一个把"改进机制本身"作为被优化对象的**（Improver Update 列全绿）。前面几篇的项目多数优化的是"产物"或"记忆"，Harness² 优化的是"怎么改"。
 
@@ -1424,7 +1424,7 @@ Harness² 最有价值的贡献不是分数，而是它把"让 agent 自己优�
 | JobBench | https://github.com/Job-Bench/job-bench-eval |
 | LAB (Harvey) | https://github.com/harveyai/harvey-labs |
 | WorkBuddy-Bench | https://github.com/Tencent/workbuddy-bench |
-| 相关阅读（同系列） | [PenguinHarness](https://xuqi2024.github.io/2026/09/27/penguinharness-core-architecture-harness-rsi-self-evolution-deep-dive/) · [Prime Agent RLM](https://xuqi2024.github.io/2026/09/02/prime-agent-rlm-continual-harness-self-evolution-deep-dive/) · [AHE](https://xuqi2024.github.io/2026/09/12/ahe-agentic-harness-engineering-evolution-deep-dive/) |
+| 相关阅读（同系列） | [PenguinHarness](https://xuqi2024.github.io/2026/09/27/2026-09-27-penguinharness-core-architecture-harness-rsi-self-evolution-deep-dive/) · [Prime Agent RLM](https://xuqi2024.github.io/2026/09/02/2026-09-02-prime-agent-rlm-continual-harness-self-evolution-deep-dive/) · [AHE](https://xuqi2024.github.io/2026/09/12/2026-09-12-ahe-agentic-harness-engineering-evolution-deep-dive/) |
 
 ---
 

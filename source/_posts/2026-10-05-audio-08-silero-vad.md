@@ -17,7 +17,7 @@ description: Silero VAD v6.2.3 端侧 VAD 标杆深度解析：架构/7 种模�
 
 ## 一、引子：为什么把 Silero VAD 单拎一篇
 
-前面 [Day 01 PCM/ECNR/BF 原理篇](https://xuqi2024.github.io/2026/09/29/audio-01-pcm-ecnr-bf/) 我们把车载语音的声学前端链路完整地过了一遍；Day 07 又把 sherpa-onnx + ZipFormer WenetSpeech 端侧 KWS 跑通了。**VAD 是 KWS 的上游**——没有 VAD 提前切分"是不是在说话"，后面的关键词唤醒 / ASR / 翻译全在做无用功。但 VAD 在车规场景的工程化落地有 4 个硬骨头：
+前面 [Day 01 PCM/ECNR/BF 原理篇](https://xuqi2024.github.io/2026/09/29/2026-09-29-audio-01-pcm-ecnr-bf/) 我们把车载语音的声学前端链路完整地过了一遍；Day 07 又把 sherpa-onnx + ZipFormer WenetSpeech 端侧 KWS 跑通了。**VAD 是 KWS 的上游**——没有 VAD 提前切分"是不是在说话"，后面的关键词唤醒 / ASR / 翻译全在做无用功。但 VAD 在车规场景的工程化落地有 4 个硬骨头：
 
 1. **车机 CPU 弱**（高通 8155 / RK3588 算力有限），每帧推理不能超过 1ms
 2. **远场 + 噪声**——发动机 / 空调 / 风噪 / 媒体播放全在背景

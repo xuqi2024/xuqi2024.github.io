@@ -1132,4 +1132,4 @@ capa 不试图成为又一套 Agent 框架。它的价值在于 **"承认混乱�
 > **关联文章**：
 > - [《【omniroute】AI Gateway 数据平面 Harness Engineering》](https://xuqi2024.github.io/2026/08/08/2026-08-08-omniroute-ai-gateway-data-plane-harness-engineering-deep-dive/) — 同层但聚焦 LLM 流量
 > - [《【pro-workflow】自我纠错 Harness 24 Hook Bus》](https://xuqi2024.github.io/2026/08/02/2026-08-02-pro-workflow-compound-self-correction-harness-24-hook-bus/) — 互补：内部行为 vs 外部配置
-> - [《【microsoft/mcp-gateway】MCP 组件专题》](https://xuqi2024.github.io/2026/07/03/2026-07-03-microsoft-mcp-gateway-harness-mcp-component-deep-dive/) — capa 同样实现 per-sub-agent filtered endpoint
+> - [《【microsoft/mcp-gateway】MCP 组件专题》](https://xuqi2024.github.io/2026/07/03/2026-07-03-mcp-gateway-harness-6-mcp-component-scoped-session-deep-dive/) — capa 同样实现 per-sub-agent filtered endpoint

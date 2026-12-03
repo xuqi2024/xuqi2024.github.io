@@ -1120,7 +1120,7 @@ git commit -m "chore: add .gitattributes for line ending normalization"
 - [Anthropic: Writing effective skills for Claude](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) — 官方方法论
 - [Meincke et al. 2025: Persuasion Principles in Skill Writing](https://arxiv.org/abs/2503.07918) — Skill bulletproofing 学术基础
 - [AWS: Exponential Backoff and Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) — 同名 Skill 的设计参考
-- 历史文章：[【Superpowers】Agentic Skills Framework 核心架构与设计原理深度解析](https://xuqi2024.github.io/2026/06/01/2026-06-01-superpowers-agentic-skills-framework-deep-dive/) — 2026-06-01
+- 历史文章：[【Superpowers】Agentic Skills Framework 核心架构与设计原理深度解析](https://xuqi2024.github.io/2026/05/31/2026-06-01-superpowers-agentic-skills-framework-deep-dive/) — 2026-06-01
 
 
 ## 十一、实战演示：从一句 "let's build X" 走到完成

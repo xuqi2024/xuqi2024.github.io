@@ -1037,4 +1037,4 @@ listeners:
 3. [Envoy Proxy](https://envoyproxy.io) — Plano 底层的 L7 代理
 4. [Proxy-WASM](https://github.com/proxy-wasm/spec) — Plano filter 实现的 WASM ABI
 5. [OpenTelemetry Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/) — Plano 自动注入的属性
-6. 本系列上一篇文章：[microsoft/mcp-gateway Harness MCP 组件专题](https://xuqi2024.github.io/2026/07/03/2026-07-03-mcp-gateway-harness-mcp-component-deep-dive/) — MCP 协议层的对比
+6. 本系列上一篇文章：[microsoft/mcp-gateway Harness MCP 组件专题](https://xuqi2024.github.io/2026/07/03/2026-07-03-mcp-gateway-harness-6-mcp-component-scoped-session-deep-dive/) — MCP 协议层的对比

@@ -14,7 +14,7 @@ description: 从 statelyai/agent（479⭐，MIT，next 分支，2026-10-17 活�
 
 > **每周一篇 Harness Engineering 深度调研 · 第 23 期**
 >
-> 本期主角：**statelyai/agent**（479⭐ · MIT · TypeScript · 2026-10-17 活跃提交）——把 XState 这个 GitHub 上最成熟的 Statechart 库反向装回 LLM Agent，让**机器拥有控制流、模型只能提议合法事件**。本期是 Harness 6 件套 **Workflow 组件**的第二篇：上一篇 [Restate](https://xuqi2024.github.io/2026/06/30/restate-harness-6-workflow-component-durable-execution-deep-dive/) 用 Journal 重放打 Workflow；这一篇用 **形式化状态机** 打 Workflow。
+> 本期主角：**statelyai/agent**（479⭐ · MIT · TypeScript · 2026-10-17 活跃提交）——把 XState 这个 GitHub 上最成熟的 Statechart 库反向装回 LLM Agent，让**机器拥有控制流、模型只能提议合法事件**。本期是 Harness 6 件套 **Workflow 组件**的第二篇：上一篇 [Restate](https://xuqi2024.github.io/2026/06/30/2026-06-30-restate-harness-6-workflow-component-durable-execution-deep-dive/) 用 Journal 重放打 Workflow；这一篇用 **形式化状态机** 打 Workflow。
 
 ## 引子：如果 LLM Agent 是反应器，为什么状态还能走出图外？
 
@@ -1082,7 +1082,7 @@ class SqliteEventLogStore:
 
 如果你的 agent 出现过「同一个 prompt 多次跑结果不同」或者「线上出现奇怪 tool call」：
 
-- **轻度方案**：保留 LangGraph 不动，但**为关键 tool 加 pre-tool hook 做白名单**（参考 [Microsoft AGT Script 组件](https://xuqi2024.github.io/2026/07/01/agt-script-component-harness-engineering-deep-dive/)）
+- **轻度方案**：保留 LangGraph 不动，但**为关键 tool 加 pre-tool hook 做白名单**（参考 [Microsoft AGT Script 组件](https://xuqi2024.github.io/2026/07/01/2026-07-01-agt-script-component-harness-engineering-deep-dive/)）
 - **重度方案**：把决策路径迁到 Stately Agent 的 statechart，享受 lint + replay 双重保护
 
 ### 给 AI safety / 治理
@@ -1131,8 +1131,8 @@ Stately Agent 把 1987 年的形式化重新装回 2026 年的模型外面——
 > 8. [Standard Schema V1 spec](https://github.com/standard-schema/standard-schema)——provider-agnostic schema 协议
 >
 > **同系列回顾**：
-> - 第 22 期：[【DSPy】Signature 编译器：从 Prompt 工程到程序化 LM](https://xuqi2024.github.io/2026/10/17/dspy-signature-compiler-deep-dive/) —— Script 组件的程序化抽象
-> - 第 21 期：[【AI-Infra-Guard】5 大扫描器 + SkillTrustBench T01-T09](https://xuqi2024.github.io/2026/10/14/ai-infra-guard-skillscan-deep-dive/) —— AI Red Teaming 平台
-> - 第 4 期：[【Restate】把 Agent 写进 Journal 的 Durable Execution 引擎](https://xuqi2024.github.io/2026/06/30/restate-harness-6-workflow-component-durable-execution-deep-dive/) —— Workflow 组件的第一篇，durable execution 角度
+> - 第 22 期：[【DSPy】Signature 编译器：从 Prompt 工程到程序化 LM](https://xuqi2024.github.io/2026/10/17/2026-10-17-dspy-signature-compiler-deep-dive/) —— Script 组件的程序化抽象
+> - 第 21 期：[【AI-Infra-Guard】5 大扫描器 + SkillTrustBench T01-T09](https://xuqi2024.github.io/2026/10/14/2026-10-14-ai-infra-guard-5-in-1-red-teaming-platform/) —— AI Red Teaming 平台
+> - 第 4 期：[【Restate】把 Agent 写进 Journal 的 Durable Execution 引擎](https://xuqi2024.github.io/2026/06/30/2026-06-30-restate-harness-6-workflow-component-durable-execution-deep-dive/) —— Workflow 组件的第一篇，durable execution 角度
 >
 > 下一篇预告：**【GenericAgent vs Aeon 对比】Self-Incubating SOP vs 论文化 autoresearch**——同样是 self-evolving Harness，一个靠 SOP 沉淀，一个靠 A/B/D 论文实验。什么样的团队该选哪一边？

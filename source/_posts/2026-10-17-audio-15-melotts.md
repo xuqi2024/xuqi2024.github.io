@@ -2020,7 +2020,7 @@ A5：目前只支持普通话。粤语模型在训练中，预计 2026 Q4 发布
    - [myshell-ai/MeloTTS-Chinese](https://huggingface.co/myshell-ai/MeloTTS-Chinese)
    - [myshell-ai/MeloTTS-English](https://huggingface.co/myshell-ai/MeloTTS-English)
 9. **MeloTTS-ONNX (社区)**: https://github.com/season-studio/MeloTTS-ONNX
-10. **Day 14 DeepFilterNet 实战** (2026-10-16): https://xuqi2024.github.io/2026/10/16/audio-14-deepfilternet/
+10. **Day 14 DeepFilterNet 实战** (2026-10-16): https://xuqi2024.github.io/2026/10/16/2026-10-16-audio-14-deepfilternet/
 
 ---
 

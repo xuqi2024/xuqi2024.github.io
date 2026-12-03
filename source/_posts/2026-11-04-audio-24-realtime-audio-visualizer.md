@@ -2074,9 +2074,9 @@ if __name__ == "__main__":
 - Rayleigh 分布（噪声 bin 幅度统计）: https://en.wikipedia.org/wiki/Rayleigh_distribution
 
 **本系列前文**
-- Day 11 WebRTC AEC3/NS/AGC: https://xuqi2024.github.io/2026/10/13/audio-11-webrtc-3a/
-- Day 21 WebSocket + TensorRT 流式推理: https://xuqi2024.github.io/2026/10/26/audio-21-websocket-tensorrt-streaming-inference/
-- Day 23 车载语音功耗门控: https://xuqi2024.github.io/2026/11/03/audio-23-car-voice-power-gating-npu/
+- Day 11 WebRTC AEC3/NS/AGC: https://xuqi2024.github.io/2026/10/13/2026-10-13-audio-11-webrtc-3a/
+- Day 21 WebSocket + TensorRT 流式推理: https://xuqi2024.github.io/2026/10/25/2026-10-26-audio-21-websocket-tensorrt-streaming-inference/
+- Day 23 车载语音功耗门控: https://xuqi2024.github.io/2026/11/03/2026-11-03-audio-23-car-voice-power-gating-npu/
 
 ---
 

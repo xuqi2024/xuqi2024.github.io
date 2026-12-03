@@ -15,7 +15,7 @@ description: FunASR 1.4.16 工业级 ASR 工具包深度解析：51 个模型注
 
 # FunASR 工业级语音工具包深度实战：从 SenseVoice 背后的"操作系统"到车规落地
 
-承接 [Day 09「SenseVoice 深度实战」](https://xuqi2024.github.io/2026/10/06/audio-09-sensevoice/) 我们用 SenseVoice 解决了"**5 秒内中英日韩粤 50+ 语种 + 情感 + 事件**"的端侧推理难题。但很多读者私信问：
+承接 [Day 09「SenseVoice 深度实战」](https://xuqi2024.github.io/2026/10/06/2026-10-06-audio-09-sensevoice/) 我们用 SenseVoice 解决了"**5 秒内中英日韩粤 50+ 语种 + 情感 + 事件**"的端侧推理难题。但很多读者私信问：
 
 > "老板让我在**车机主控芯片**上做 ASR，给了 3 个候选：自研 / 讯飞 SDK / **FunASR**。FunASR 看起来是 SenseVoice 那个仓库的母公司，但 README 写了 51 个模型，我到底该选哪个？Paraformer 和 SenseVoice 到底什么关系？Fun-ASR-Nano 又是什么？"
 
@@ -1474,7 +1474,7 @@ FunASR 的 51 个注册模型看起来"全"，但**对单个项目来说选型�
 - [FunASR MCP Server](https://github.com/modelscope/FunASR/tree/main/examples/mcp_server)
 - [MOSS-Transcribe-Diarize](https://github.com/OpenMOSS-Team/MOSS-Transcribe-Diarize)
 - [CIF 预测器源码](https://github.com/modelscope/FunASR/blob/main/funasr/models/paraformer/cif_predictor.py) — 939 行
-- [Day 09 SenseVoice 实战](https://xuqi2024.github.io/2026/10/06/audio-09-sensevoice/) — 上一章
+- [Day 09 SenseVoice 实战](https://xuqi2024.github.io/2026/10/06/2026-10-06-audio-09-sensevoice/) — 上一章
 
 ## 十三、下一步阅读路线
 
