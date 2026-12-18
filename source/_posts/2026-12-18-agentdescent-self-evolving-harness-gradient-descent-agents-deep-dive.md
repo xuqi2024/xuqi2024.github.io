@@ -62,6 +62,27 @@ description: 从 ThinkFlowLab/agentdescent（217⭐，33 fork，MIT，Python 3.9
 
 所以它属于**横向能力层的最顶层：Self-Evolution（自演化）**。这一层的能力不是"让 Agent 跑得更好"，而是"让 Agent 的**配置**跑得更好，而且每一次改动都留下可审计、可回滚、可复现的痕迹"。
 
+### 📊 Harness Maturity Model —— 本篇讨论的层级
+
+```mermaid
+flowchart LR
+    L0["⚫ L0 裸模型<br/>只会说话"] --> L1
+    L1["🟡 L1 Tool Harness<br/>能调工具"] --> L2
+    L2["🟠 L2 Loop Harness<br/>能迭代到收敛"] --> L3
+    L3["🔵 L3 状态化 Harness<br/>Hook / 状态机 / 权限"] --> L4
+    L4["🟣 L4 可验证 Harness<br/>事件图判分 + 可回放轨迹"] --> L5
+    L5["🟢 L5 自演化 Harness<br/>失败自动长成新场景"]
+
+    style L0 fill:#F5F5F5,stroke:#A0A0A0,color:#333
+    style L1 fill:#FFF9C4,stroke:#C4B95A,color:#333
+    style L2 fill:#FFDAB9,stroke:#C49A6C,color:#333
+    style L3 fill:#C7CEEA,stroke:#8A93C4,color:#333
+    style L4 fill:#E8D5F5,stroke:#A98BC4,color:#333
+    style L5 fill:#B5EAD7,stroke:#7FBFA3,color:#333
+```
+
+**L4 解决的是"怎么判定一次 Agent 行为是对的"，L5 解决的是"怎么判定一次 Harness 改动是对的"。** 后者比前者难一档，因为改动的受益方（Agent）恰好是被改动影响的一方——**自演化天生带着自证偏差的病**。这就是为什么本篇的主角必须长成"账本 + 三道锁"的样子，而不是长成"一个更聪明的自我反思循环"。
+
 ### 1.3 项目规模与工程完成度
 
 | 维度 | 数据 |
@@ -208,6 +229,57 @@ graph TB
 | `AcceptancePolicy` | 候选要不要提交 | Beta 后验：`P(Δ>0) > 1−δ`，δ 随版本退火 |
 | `PromotionPolicy` | dev 上跑够久的产物能不能进 stable | `promote_after_k=3` 轮无回归 |
 | `ScreenPolicy`（后加） | 测量**之前**先筛掉坏卡 | 默认无（RRSI 提供 critic 版） |
+
+这五道缝在整条链路上的位置，以及它们与不可替换的仪器层的关系：
+
+```mermaid
+graph TB
+    subgraph SEAMS["🔧 可插拔缝：算法可以换"]
+        S1["🔍 screen<br/>测量前筛"]
+        S2["⚔️ conflict<br/>矛盾消解"]
+        S3["🧬 fusion<br/>互补融合"]
+        S4["✅ acceptance<br/>留不留"]
+        S5["📋 promotion<br/>晋级 stable"]
+    end
+
+    subgraph MECH["⚙️ 机制层：算法碰不到"]
+        M1["📚 账本 + CAS<br/>版本化提交"]
+        M2["📊 measure<br/>held-out 打分"]
+        M3["🔬 审计门<br/>不可替换"]
+        M4["⏳ staleness<br/>陈旧度上界"]
+    end
+
+    subgraph FLOOR["🧱 治理地板：给机制供阈值"]
+        G1["🔒 L0 冻结<br/>oracle / 审计预算<br/>合并权限 / 安全约束"]
+        G2["📐 L1 / L2 分层<br/>blast_radius ≤ 0.30"]
+    end
+
+    S1 --> M2
+    M2 --> S4
+    S4 --> M1
+    M1 --> S5
+    M4 --> S1
+    M3 -->|"可否决"| S4
+    G1 -.->|"断言不可变"| M1
+    G2 -.->|"供 α 与信任域"| M4
+
+    style S1 fill:#FFDAB9,stroke:#E8A87C,color:#333
+    style S2 fill:#FFDAB9,stroke:#E8A87C,color:#333
+    style S3 fill:#FFDAB9,stroke:#E8A87C,color:#333
+    style S4 fill:#FFDAB9,stroke:#E8A87C,color:#333
+    style S5 fill:#FFDAB9,stroke:#E8A87C,color:#333
+    style M1 fill:#C7CEEA,stroke:#8D93C4,color:#333
+    style M2 fill:#C7CEEA,stroke:#8D93C4,color:#333
+    style M3 fill:#FFB3C6,stroke:#D9738E,color:#333
+    style M4 fill:#C7CEEA,stroke:#8D93C4,color:#333
+    style G1 fill:#F5F5F5,stroke:#BBBBBB,color:#333
+    style G2 fill:#FFF9C4,stroke:#D6C86B,color:#333
+    style SEAMS fill:#FFDAB9,stroke:#E8A87C,color:#333
+    style MECH fill:#C7CEEA,stroke:#8D93C4,color:#333
+    style FLOOR fill:#FFF9C4,stroke:#D6C86B,color:#333
+```
+
+注意图里的颜色分工：**橙色是可替换的缝，蓝色是碰不到的机制，粉色是那个"不许换"的仪器，黄色是给它们供阈值的地板**。审计门（粉色）能否决 acceptance（橙色）的结果，但审计门自己不在缝里——它站在机制层，向上否决，而不是向下参与竞争。
 
 而**审计门明确不可替换**。`docs/aggregator.md` 里一句话点透：
 
