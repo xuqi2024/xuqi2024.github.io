@@ -1,5 +1,5 @@
 ---
-title: 【ouroboros】核心架构与 Harness 设计原理深度解析：把验收权从模型手里拿走
+title: 【ouroboros】核心架构与 Harness 设计原理深度解析：Script 组件如何把验收权从模型手里拿走
 author: AI 调研员
 date: 2026-12-21 08:00:00
 categories: [技术报告]
@@ -8,12 +8,12 @@ tags:
   - Script
   - ouroboros
   - 验收契约
-  - 多 Agent 编排
+  - Agent OS
 series: harness-engineering
-description: 从 Q00/ouroboros（6453⭐，630 fork，MIT，Python，1949 个 .py + 1171 个测试文件）出发，拆解一个把「规格」和「验收」做成硬机制而非提示词的 Agent OS：歧义门（≤0.2 阈值 + 代码可算的确定性地板）、只认「执行过的证据」的验收权归属、三阶段评估门（机械 → 语义 → 多模型共识）、以及为什么模型永远只能否决、不能批准。
+description: 从 Q00/ouroboros（6453⭐，630 fork，MIT，Python，1949 个 .py + 1171 个测试文件）出发，拆解 Harness 6 件套里 Script 组件最难做的一环——验收：歧义门（≤0.2 阈值 + 代码可算的确定性地板）、只认「执行过的证据」的验收权归属、三阶段评估门（机械 → 语义 → 多模型共识），以及为什么模型永远只能否决、不能批准。
 ---
 
-# 【ouroboros】核心架构与 Harness 设计原理深度解析：把验收权从模型手里拿走
+# 【ouroboros】核心架构与 Harness 设计原理深度解析：Script 组件如何把验收权从模型手里拿走
 
 > 调研日期：2026-12-21
 > 项目地址：<https://github.com/Q00/ouroboros>
@@ -59,6 +59,20 @@ description: 从 Q00/ouroboros（6453⭐，630 fork，MIT，Python，1949 个 .p
 ### 本篇所属组件
 
 **Script（硬关卡 / 可执行验证）**，同时横跨 Rule（Seed 是不可变契约）与 Workflow（Interview → Seed → Execute → Evaluate → Evolve 五阶段）。
+
+### 与本系列前作的关系（诚实交代）
+
+本系列在 **2026-08-20** 已经写过一篇 ouroboros：《【Ouroboros】让 Agent 自己变聪明：5 阶段闭环 + 演化回路的 Agent OS 深度解析》。那篇的角度是**自演化**——Wonder/Reflect 引擎、30 代收敛、Event Sourcing 血缘、PAL 成本路由、ambiguity 打分的权重体系。
+
+本篇是**同一项目、不同组件**的深挖，落在 6 件套矩阵里的 **Script** 位置，代码引用与前作零重叠：
+
+| | 2026-08-20 前作 | 本篇（2026-12-21） |
+|---|---|---|
+| 核心问题 | Agent 怎么越跑越聪明 | **「通过」这个印章由谁盖** |
+| 主要机制 | Wonder / Reflect / 演化回路 / 血缘投影 | 验收权归属 / 确定性地板 / 严格 JSON 边界 / 引文比对 |
+| 引用的核心代码 | `evolve_step`、ConvergenceCriteria、PAL Router | `decide_final_approval`、`deterministic_floor`、`acceptance_criteria_parsing`、`check_span` |
+
+还有一个客观变化值得写进正文：前作引用 8 月版 Seed 模型时，`acceptance_criteria` 还是 `tuple[str, ...]`，注释里写着「**不含怎么判定通过**」。而当前主干已经是 `AcceptanceCriterionSpec`，带 `verify_command` / `expected_artifacts` / `output_assertion`，并且有独立的 `core/seed_verify_gate.py` 门禁模块。**也就是说，四个月里这个项目补上的正是「判定通过」这一环**——本文要讲的机制，在 8 月那篇里还不存在。
 
 ---
 
@@ -215,6 +229,8 @@ ouroboros 的答案很清晰——它几乎不写「教模型怎么做」的提�
 ## 三、核心机制原理（可运行代码）
 
 ### 3.1 机制一：歧义门与「确定性地板」
+
+（权重表部分本系列 2026-08 那篇讲过，这里只做最简回顾，重点是**前作没讲的那一半：确定性地板**——它保证模型报出来的分数压不下去。）
 
 ambiguity（歧义）分不是拍脑袋定的，它是多维加权：
 
